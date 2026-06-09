@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mansour Hejazi — Software Engineer</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts: Inter for UI, Instrument Serif for headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <!-- Iconify for icons -->
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Theming System
+       Light mode is default; dark mode overrides via [data-theme="dark"]
+       ============================================================ */
+    :root {
+      /* --- Color Palette (Light) --- */
+      --bg-primary: #fcfbf9;
+      --bg-secondary: #f2f0eb;
+      --bg-tertiary: #f9f8f6;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f2f0eb;
+      --bg-nav: rgba(252, 251, 249, 0.85);
+      --bg-toast: #1c1917;
+
+      --text-primary: #1c1917;
+      --text-secondary: #78716c;
+      --text-tertiary: #a8a29e;
+      --text-inverse: #ffffff;
+
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-subtle: rgba(244, 63, 94, 0.08);
+      --accent-border: rgba(244, 63, 94, 0.2);
+
+      --border-primary: #e7e5e4;
+      --border-secondary: #f5f5f4;
+      --border-focus: #d6d3d1;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+
+      --tag-bg: #f2f0eb;
+      --tag-text: #57534e;
+
+      --overlay: rgba(28, 25, 23, 0.6);
+
+      /* --- Typography Scale using clamp() --- */
+      --fs-xs:    clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
+      --fs-sm:    clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+      --fs-base:  clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+      --fs-md:    clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+      --fs-lg:    clamp(1.15rem, 1rem + 0.75vw, 1.25rem);
+      --fs-xl:    clamp(1.4rem, 1.1rem + 1.5vw, 1.875rem);
+      --fs-2xl:   clamp(1.8rem, 1.3rem + 2.5vw, 2.5rem);
+      --fs-3xl:   clamp(2.2rem, 1.5rem + 3.5vw, 3.5rem);
+
+      /* --- Spacing --- */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2rem;
+      --space-xl: 3rem;
+      --space-2xl: 5rem;
+      --space-3xl: 8rem;
+
+      /* --- Layout --- */
+      --max-width: min(90rem, 90%);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+
+      /* --- Transitions --- */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 300ms;
+      --duration-slow: 500ms;
+    }
+
+    /* ============================================================
+       DARK MODE OVERRIDES
+       ============================================================ */
+    [data-theme="dark"] {
+      --bg-primary: #0c0a09;
+      --bg-secondary: #1c1917;
+      --bg-tertiary: #161412;
+      --bg-card: #1c1917;
+      --bg-card-hover: #292524;
+      --bg-nav: rgba(12, 10, 9, 0.88);
+      --bg-toast: #f5f5f4;
+
+      --text-primary: #fafaf9;
+      --text-secondary: #a8a29e;
+      --text-tertiary: #78716c;
+      --text-inverse: #1c1917;
+
+      --accent: #fb7185;
+      --accent-hover: #f43f5e;
+      --accent-subtle: rgba(251, 113, 133, 0.1);
+      --accent-border: rgba(251, 113, 133, 0.25);
+
+      --border-primary: #292524;
+      --border-secondary: #1c1917;
+      --border-focus: #44403c;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+
+      --tag-bg: #292524;
+      --tag-text: #d6d3d1;
+
+      --overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: var(--fs-base);
+      line-height: 1.625;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  color var(--duration-normal) var(--ease-out);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Selection */
+    ::selection {
+      background-color: var(--accent);
+      color: var(--text-inverse);
+    }
+
+    /* Focus states for accessibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ============================================================
+       UTILITY: Serif font mixin
+       ============================================================ */
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    .serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+    }
+
+    /* ============================================================
+       LAYOUT: Container
+       ============================================================ */
+    .container {
+      width: var(--max-width);
+      max-width: 80rem;
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       COMPONENT: Navigation
+       Uses sticky positioning + backdrop-filter for glass effect
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-primary);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .nav__logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: var(--fs-lg);
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      transition: color var(--duration-fast);
+    }
+
+    .nav__logo:hover {
+      color: var(--accent);
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    .nav__link {
+      font-size: var(--fs-sm);
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 0.25rem 0;
+      position: relative;
+      transition: color var(--duration-fast);
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--duration-normal) var(--ease-out);
+    }
+
+    .nav__link:hover,
+    .nav__link.active {
+      color: var(--text-primary);
+    }
+
+    .nav__link.active::after,
+    .nav__link:hover::after {
+      width: 100%;
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      transition: color var(--duration-fast),
+                  background-color var(--duration-fast);
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+
+    .theme-toggle .iconify {
+      font-size: 1.15rem;
+    }
+
+    /* Hide sun in light, moon in dark — toggled via JS */
+    .theme-toggle__sun { display: none; }
+    .theme-toggle__moon { display: block; }
+    [data-theme="dark"] .theme-toggle__sun { display: block; }
+    [data-theme="dark"] .theme-toggle__moon { display: none; }
+
+    /* Mobile menu button */
+    .nav__mobile-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+    }
+
+    .nav__mobile-toggle:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Mobile menu overlay */
+    .nav__mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--overlay);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav__mobile-menu.open {
+      display: flex;
+    }
+
+    .nav__mobile-panel {
+      background: var(--bg-primary);
+      width: min(20rem, 85%);
+      height: 100%;
+      margin-left: auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nav__mobile-panel a {
+      font-size: var(--fs-md);
+      font-weight: 400;
+      color: var(--text-secondary);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--border-secondary);
+      transition: color var(--duration-fast);
+    }
+
+    .nav__mobile-panel a:hover,
+    .nav__mobile-panel a.active {
+      color: var(--text-primary);
+    }
+
+    .nav__mobile-close {
+      align-self: flex-end;
+      color: var(--text-secondary);
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav__mobile-close:hover {
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       SECTION: Hero
+       Full viewport height with typing animation
+       ============================================================ */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-3xl) 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero__content {
+      max-width: 52rem;
+    }
+
+    .hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero__tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.5; }
+    }
+
+    .hero__title {
+      font-size: var(--fs-3xl);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: var(--space-lg);
+      color: var(--text-primary);
+    }
+
+    /* Typing cursor */
+    .hero__cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: baseline;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero__bio {
+      font-size: var(--fs-md);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 38rem;
+      margin-inline: auto;
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero__ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       COMPONENT: Buttons
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-md);
+      transition: all var(--duration-normal) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--text-primary);
+      color: var(--text-inverse);
+    }
+
+    .btn--primary:hover {
+      background: #292524;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="dark"] .btn--primary:hover {
+      background: #fafaf9;
+      color: #1c1917;
+    }
+
+    .btn--outline {
+      border: 1px solid var(--border-primary);
+      color: var(--text-secondary);
+      background: transparent;
+    }
+
+    .btn--outline:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn .iconify {
+      font-size: 1.1em;
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+
+    .btn:hover .iconify {
+      transform: translateX(3px);
+    }
+
+    /* ============================================================
+       SECTION: About
+       Two-column grid layout with image + text
+       ============================================================ */
+    .about {
+      padding: var(--space-3xl) 0;
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .about__image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+
+    .about__image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-out);
+    }
+
+    .about__image-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Decorative accent behind image */
+    .about__image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+    }
+
+    .about__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: var(--fs-2xl);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .about__text {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .about__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .about__stat {
+      padding: var(--space-md);
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  transform var(--duration-normal) var(--ease-out);
+    }
+
+    .about__stat:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+    }
+
+    .about__stat-number {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: var(--fs-xl);
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .about__stat-label {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.25rem;
+    }
+
+    /* ============================================================
+       SECTION: Projects
+       CSS Grid with responsive auto-fill for cards
+       Projects are injected dynamically from JS array
+       ============================================================ */
+    .projects {
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+      transition: background-color var(--duration-normal) var(--ease-out);
+    }
+
+    .projects__header {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .projects__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Each card is an <a> tag — whole card is clickable */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--duration-normal) var(--ease-out),
+                  box-shadow var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-focus);
+    }
+
+    /* :has() selector — highlight border when card has focus-within */
+    .projects__grid:has(.project-card:focus-visible) {
+      outline: none;
+    }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .project-card__image {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out),
+                  filter 0.7s var(--ease-out);
+      filter: grayscale(30%);
+    }
+
+    .project-card:hover .project-card__image img {
+      transform: scale(1.06);
+      filter: grayscale(0%);
+    }
+
+    /* Arrow indicator that animates on hover */
+    .project-card__arrow {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      color: var(--text-primary);
+      font-size: 1rem;
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    [data-theme="dark"] .project-card__arrow {
+      background: rgba(28, 25, 23, 0.9);
+      color: var(--text-primary);
+    }
+
+    .project-card:hover .project-card__arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .project-card__body {
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-card__title {
+      font-size: var(--fs-lg);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-xs);
+      color: var(--text-primary);
+      transition: color var(--duration-fast);
+    }
+
+    .project-card:hover .project-card__title {
+      color: var(--accent);
+    }
+
+    .project-card__desc {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: var(--space-md);
+    }
+
+    .project-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .project-card__tag {
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--duration-normal) var(--ease-out);
+    }
+
+    /* ============================================================
+       SECTION: Tech Stack
+       Simple flex grid of tech badges
+       ============================================================ */
+    .stack {
+      padding: var(--space-3xl) 0;
+    }
+
+    .stack__header {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .stack__grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+
+    .stack__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 100px;
+      color: var(--text-secondary);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .stack__badge:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-subtle);
+      transform: translateY(-2px);
+    }
+
+    .stack__badge .iconify {
+      font-size: 1.1em;
+    }
+
+    /* ============================================================
+       SECTION: Contact
+       Two-column: info + form
+       ============================================================ */
+    .contact {
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+      transition: background-color var(--duration-normal) var(--ease-out);
+    }
+
+    .contact__header {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .contact__info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .contact__info-text {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .contact__links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .contact__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      padding: 0.6rem 0;
+      transition: color var(--duration-fast);
+    }
+
+    .contact__link:hover {
+      color: var(--text-primary);
+    }
+
+    .contact__link .iconify {
+      font-size: 1.15rem;
+    }
+
+    /* Form styles */
+    .contact__form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--bg-card);
+      padding: var(--space-xl);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-primary);
+      box-shadow: var(--shadow-md);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .form__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .form__label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .form__input,
+    .form__textarea {
+      font-family: inherit;
+      font-size: var(--fs-base);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      transition: border-color var(--duration-fast),
+                  box-shadow var(--duration-fast),
+                  background-color var(--duration-normal);
+      width: 100%;
+    }
+
+    .form__input:focus,
+    .form__textarea:focus {
+      outline: none;
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+
+    .form__input.error,
+    .form__textarea.error {
+      border-color: var(--accent);
+    }
+
+    .form__error {
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      min-height: 1rem;
+    }
+
+    .form__textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    .form__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .form__submit {
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+    }
+
+    /* ============================================================
+       COMPONENT: Toast / Success Message
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      background: var(--bg-toast);
+      color: var(--text-inverse);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-md);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform var(--duration-slow) var(--ease-out),
+                  opacity var(--duration-slow);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       COMPONENT: Back to Top
+       Appears after scrolling down
+       ============================================================ */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 90;
+      width: 2.75rem;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--border-primary);
+      transition: border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .footer__copy {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+    }
+
+    .footer__socials {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .footer__social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      color: var(--text-tertiary);
+      border-radius: var(--radius-md);
+      transition: color var(--duration-fast),
+                  background-color var(--duration-fast);
+    }
+
+    .footer__social:hover {
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+
+    /* ============================================================
+       REVEAL ANIMATION
+       Elements fade in when scrolled into view
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s var(--ease-out),
+                  transform 0.8s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered children */
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out),
+                  transform 0.6s var(--ease-out);
+    }
+
+    .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0ms; }
+    .reveal-stagger.visible > *:nth-child(2) { transition-delay: 100ms; }
+    .reveal-stagger.visible > *:nth-child(3) { transition-delay: 200ms; }
+    .reveal-stagger.visible > *:nth-child(4) { transition-delay: 300ms; }
+    .reveal-stagger.visible > *:nth-child(5) { transition-delay: 400ms; }
+    .reveal-stagger.visible > *:nth-child(6) { transition-delay: 500ms; }
+
+    .reveal-stagger.visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 767px) {
+      .nav__links { display: none; }
+      .nav__mobile-toggle { display: flex; }
+
+      .hero { min-height: 80vh; padding: var(--space-2xl) 0; }
+
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+
+      .about__image-wrap {
+        max-width: 20rem;
+        margin-inline: auto;
+      }
+
+      .about__stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-sm);
+      }
+
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+
+      .form__row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .about__grid {
+        gap: var(--space-xl);
+      }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      .reveal-stagger > * { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       Sticky top nav with smooth-scroll links and theme toggle
+       ============================================================ -->
+  <header class="nav" role="banner">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="Go to top">Mansour</a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav__links" role="list">
+          <li><a href="#about" class="nav__link" data-nav>About</a></li>
+          <li><a href="#projects" class="nav__link" data-nav>Projects</a></li>
+          <li><a href="#stack" class="nav__link" data-nav>Stack</a></li>
+          <li><a href="#contact" class="nav__link" data-nav>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" id="themeToggle">
+          <span class="iconify theme-toggle__moon" data-icon="lucide:moon"></span>
+          <span class="iconify theme-toggle__sun" data-icon="lucide:sun"></span>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button class="nav__mobile-toggle" aria-label="Open menu" id="mobileMenuOpen">
+          <span class="iconify" data-icon="lucide:menu" style="font-size:1.25rem"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="nav__mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <div class="nav__mobile-panel">
+      <button class="nav__mobile-close" id="mobileMenuClose" aria-label="Close menu">
+        <span class="iconify" data-icon="lucide:x" style="font-size:1.25rem"></span>
+      </button>
+      <a href="#about" class="nav__link" data-nav data-mobile>About</a>
+      <a href="#projects" class="nav__link" data-nav data-mobile>Projects</a>
+      <a href="#stack" class="nav__link" data-nav data-mobile>Stack</a>
+      <a href="#contact" class="nav__link" data-nav data-mobile>Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         HERO SECTION
+         Typing animation via JS — types name and role
+         ============================================================ -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="container hero__content">
+        <p class="hero__tag">
+          <span class="hero__tag-dot" aria-hidden="true"></span>
+          Available for opportunities
+        </p>
+        <h1 class="hero__title serif">
+          <span id="typingTarget"></span><span class="hero__cursor" aria-hidden="true"></span>
+        </h1>
+        <p class="hero__bio">
+          Software engineer building practical websites and evaluating LLMs with Rust, Go, Python, and TypeScript.
+        </p>
+        <div class="hero__ctas">
+          <a href="#projects" class="btn btn--primary">
+            View Projects
+            <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </a>
+          <a href="#contact" class="btn btn--outline">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+         Two-column grid: image + bio/stats
+         ============================================================ -->
+    <section id="about" class="about" aria-label="About me">
+      <div class="container">
+        <div class="about__grid reveal">
+          <div class="about__image-wrap">
+            <img
+              src="https://picsum.photos/seed/mansour-portrait/600/750.jpg"
+              alt="Mansour Hejazi working at a desk"
+              loading="lazy"
+              width="600"
+              height="750"
+            />
+          </div>
+          <div class="about__content">
+            <span class="section-label">About</span>
+            <h2 class="section-title serif">A bit about <span class="serif-italic">me</span></h2>
+            <p class="about__text">
+              I'm a software engineer focused on building tools that are practical, fast, and reliable. My work spans web development and LLM evaluation — I build systems that test language model outputs for accuracy and safety, and I create web applications that solve everyday problems.
+            </p>
+            <p class="about__text">
+              My primary languages are Rust, Go, Python, and TypeScript. I care about clean architecture, honest evaluation of AI capabilities, and shipping software that actually helps people.
+            </p>
+            <div class="about__stats">
+              <div class="about__stat">
+                <span class="about__stat-number">4+</span>
+                <span class="about__stat-label">Languages</span>
+              </div>
+              <div class="about__stat">
+                <span class="about__stat-number">3</span>
+                <span class="about__stat-label">Projects</span>
+              </div>
+              <div class="about__stat">
+                <span class="about__stat-number">∞</span>
+                <span class="about__stat-label">Curiosity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION
+         Cards are dynamically injected from the JS array below.
+         Each card is an <a> tag — the whole card is clickable.
+         ============================================================ -->
+    <section id="projects" class="projects" aria-label="Projects">
+      <div class="container">
+        <div class="projects__header reveal">
+          <span class="section-label">Projects</span>
+          <h2 class="section-title serif" style="margin-top:0.5rem">Selected <span class="serif-italic">work</span></h2>
+        </div>
+        <div class="projects__grid reveal-stagger" id="projectsGrid" role="list">
+          <!-- Project cards injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TECH STACK SECTION
+         ============================================================ -->
+    <section id="stack" class="stack" aria-label="Technology stack">
+      <div class="container">
+        <div class="stack__header reveal">
+          <span class="section-label">Stack</span>
+          <h2 class="section-title serif" style="margin-top:0.5rem">Tools & <span class="serif-italic">technologies</span></h2>
+        </div>
+        <div class="stack__grid reveal-stagger">
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:rust"></span> Rust</span>
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:go"></span> Go</span>
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:python"></span> Python</span>
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:typescript"></span> TypeScript</span>
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:react"></span> React</span>
+          <span class="stack__badge"><span class="iconify" data-icon="simple-icons:html5"></span> HTML/CSS</span>
+          <span class="stack__badge"><span class="iconify" data-icon="lucide:terminal"></span> CLI Tools</span>
+          <span class="stack__badge"><span class="iconify" data-icon="lucide:brain"></span> LLM Eval</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+         Form with JS validation — shows success toast on submit
+         ============================================================ -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div class="container">
+        <div class="contact__header reveal">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title serif" style="margin-top:0.5rem">Let's <span class="serif-italic">connect</span></h2>
+        </div>
+        <div class="contact__grid reveal">
+          <div class="contact__info">
+            <p class="contact__info-text">
+              I'm always open to discussing new projects, interesting problems, or opportunities to build something meaningful. Don't hesitate to reach out.
+            </p>
+            <div class="contact__links">
+              <a href="mailto:hejazimansour58@gmail.com" class="contact__link" aria-label="Send email">
+                <span class="iconify" data-icon="lucide:mail"></span>
+                hejazimansour58@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/hejazi-mansour22551" target="_blank" rel="noopener noreferrer" class="contact__link" aria-label="LinkedIn profile">
+                <span class="iconify" data-icon="simple-icons:linkedin"></span>
+                linkedin.com/in/hejazi-mansour22551
+              </a>
+            </div>
+          </div>
+
+          <form class="contact__form" id="contactForm" novalidate aria-label="Contact form">
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label" for="formName">Name</label>
+                <input class="form__input" type="text" id="formName" name="name" placeholder="Your name" autocomplete="name" required aria-required="true" />
+                <span class="form__error" id="nameError" aria-live="polite"></span>
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="formEmail">Email</label>
+                <input class="form__input" type="email" id="formEmail" name="email" placeholder="you@email.com" autocomplete="email" required aria-required="true" />
+                <span class="form__error" id="emailError" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="formSubject">Subject</label>
+              <input class="form__input" type="text" id="formSubject" name="subject" placeholder="What's this about?" />
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="formMessage">Message</label>
+              <textarea class="form__textarea" id="formMessage" name="message" placeholder="Tell me about your project or idea…" required aria-required="true"></textarea>
+              <span class="form__error" id="messageError" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn--primary form__submit">
+              Send Message
+              <span class="iconify" data-icon="lucide:arrow-right"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2025 Mansour Hejazi. All rights reserved.</p>
+      <div class="footer__socials">
+        <a href="mailto:hejazimansour58@gmail.com" class="footer__social" aria-label="Email">
+          <span class="iconify" data-icon="lucide:mail"></span>
+        </a>
+        <a href="https://www.linkedin.com/in/hejazi-mansour22551" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="LinkedIn">
+          <span class="iconify" data-icon="simple-icons:linkedin"></span>
+        </a>
+        <a href="#" class="footer__social" aria-label="GitHub">
+          <span class="iconify" data-icon="simple-icons:github"></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <span class="iconify" data-icon="lucide:chevron-up"></span>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="iconify" data-icon="lucide:check-circle"></span>
+    <span id="toastMessage">Message sent successfully!</span>
+  </div>
+
+
+  <script>
+    /* ============================================================
+       PROJECTS DATA ARRAY
+       Add or remove projects here — the grid rebuilds automatically.
+       Each project card becomes an <a> tag with the given URL.
+       ============================================================ */
+    const projects = [
+      {
+        title: "LLM Response Evaluator",
+        description: "Automated system that tests LLM outputs for factual accuracy and harmful content using custom Rust-based scoring engine",
+        tags: ["Rust", "Python", "Go"],
+        url: "llm-evaluator-workbench.html",
+        image: "https://picsum.photos/seed/llm-evaluator/800/500.jpg"
+      },
+      {
+        title: "Daily Problem Solver Web App",
+        description: "Website that helps users solve common everyday problems (password generator, QR maker, unit converter) in one place",
+        tags: ["TypeScript", "Go", "HTML/CSS"],
+        url: "daily-problem-solver.html",
+        image: "https://picsum.photos/seed/daily-solver/800/500.jpg"
+      },
+      {
+        title: "SageArena",
+        description: "A place where Legends meet the Game",
+        tags: ["Python", "Go", "React"],
+        url: "sagearena.html",
+        image: "https://picsum.photos/seed/benchmark-dash/800/500.jpg"
+      }
+    ];
+
+    /* ============================================================
+       RENDER PROJECTS
+       Dynamically builds project cards from the array above.
+       Each card is an <a> — the entire card is clickable.
+       ============================================================ */
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = projects.map((project, index) => `
+        <a
+          href="${project.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card"
+          role="listitem"
+          aria-label="Project: ${project.title}"
+          ${project.url === "#" ? 'onclick="event.preventDefault()"' : ''}
+        >
+          <div class="project-card__image">
+            <img
+              src="${project.image}"
+              alt="${project.title} screenshot"
+              loading="lazy"
+              width="800"
+              height="500"
+            />
+            <span class="project-card__arrow" aria-hidden="true">
+              <span class="iconify" data-icon="lucide:arrow-up-right"></span>
+            </span>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">${project.title}</h3>
+            <p class="project-card__desc">${project.description}</p>
+            <div class="project-card__tags">
+              ${project.tags.map(tag => `<span class="project-card__tag">${tag}</span>`).join("")}
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    renderProjects();
+
+    /* ============================================================
+       TYPING ANIMATION
+       Types out the name, pauses, then types the role.
+       Uses async/await for clean sequential animation.
+       ============================================================ */
+    class TypeWriter {
+      constructor(element, texts, typeSpeed = 80, deleteSpeed = 40, pauseBetween = 2000) {
+        this.element = element;
+        this.texts = texts;
+        this.typeSpeed = typeSpeed;
+        this.deleteSpeed = deleteSpeed;
+        this.pauseBetween = pauseBetween;
+      }
+
+      async start() {
+        // eslint-disable-next-line no-constant-condition
+        while (true) {
+          for (const text of this.texts) {
+            await this.type(text);
+            await this.wait(this.pauseBetween);
+            await this.delete(text);
+            await this.wait(400);
+          }
+        }
+      }
+
+      type(text) {
+        return new Promise(resolve => {
+          let i = 0;
+          const interval = setInterval(() => {
+            this.element.textContent += text[i];
+            i++;
+            if (i >= text.length) {
+              clearInterval(interval);
+              resolve();
+            }
+          }, this.typeSpeed);
+        });
+      }
+
+      delete(text) {
+        return new Promise(resolve => {
+          let i = text.length;
+          const interval = setInterval(() => {
+            this.element.textContent = this.element.textContent.slice(0, -1);
+            i--;
+            if (i <= 0) {
+              clearInterval(interval);
+              resolve();
+            }
+          }, this.deleteSpeed);
+        });
+      }
+
+      wait(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+    }
+
+    // Start typing animation
+    const typingTarget = document.getElementById("typingTarget");
+    if (typingTarget) {
+      const tw = new TypeWriter(
+        typingTarget,
+        ["Mansour Hejazi", "Software Engineer"],
+        75,
+        35,
+        2200
+      );
+      tw.start();
+    }
+
+    /* ============================================================
+       DARK MODE TOGGLE
+       Reads from localStorage on load, toggles data-theme attribute.
+       Persists user preference across page loads.
+       ============================================================ */
+    const themeToggle = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    function getStoredTheme() {
+      return localStorage.getItem("theme");
+    }
+
+    function getSystemTheme() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        html.setAttribute("data-theme", "dark");
+      } else {
+        html.removeAttribute("data-theme");
+      }
+    }
+
+    // Initialize theme
+    const stored = getStoredTheme();
+    applyTheme(stored || getSystemTheme());
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const newTheme = isDark ? "light" : "dark";
+      applyTheme(newTheme);
+      localStorage.setItem("theme", newTheme);
+    });
+
+    // Listen for system theme changes
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      if (!getStoredTheme()) {
+        applyTheme(e.matches ? "dark" : "light");
+      }
+    });
+
+    /* ============================================================
+       ACTIVE NAV LINK HIGHLIGHTING
+       Uses IntersectionObserver to detect which section is visible
+       and highlights the corresponding nav link.
+       ============================================================ */
+    const navLinks = document.querySelectorAll("[data-nav]");
+    const sections = document.querySelectorAll("section[id]");
+
+    const observerOptions = {
+      root: null,
+      rootMargin: "-20% 0px -60% 0px",
+      threshold: 0
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(link => {
+            const href = link.getAttribute("href");
+            link.classList.toggle("active", href === `#${id}`);
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => navObserver.observe(section));
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATION
+       Uses IntersectionObserver to add .visible class when elements
+       enter the viewport. Clean and performant vs scroll listeners.
+       ============================================================ */
+    const revealElements = document.querySelectorAll(".reveal, .reveal-stagger");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          // Once revealed, stop observing — no need to re-animate
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -40px 0px"
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* ============================================================
+       BACK TO TOP BUTTON
+       Shows after scrolling 500px, smoothly scrolls to top on click.
+       ============================================================ */
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("visible", window.scrollY > 500);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ============================================================
+       MOBILE MENU
+       Simple open/close for the mobile navigation overlay.
+       ============================================================ */
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileMenuOpen = document.getElementById("mobileMenuOpen");
+    const mobileMenuClose = document.getElementById("mobileMenuClose");
+    const mobileLinks = document.querySelectorAll("[data-mobile]");
+
+    mobileMenuOpen.addEventListener("click", () => {
+      mobileMenu.classList.add("open");
+      document.body.style.overflow = "hidden";
+      mobileMenuClose.focus();
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    mobileMenuClose.addEventListener("click", closeMobileMenu);
+
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+        closeMobileMenu();
+      }
+    });
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       Reusable toast — shows a message for 3.5 seconds then hides.
+       ============================================================ */
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMessage = document.getElementById("toastMessage");
+      toastMessage.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 3500);
+    }
+
+    /* ============================================================
+       CONTACT FORM VALIDATION
+       Client-side validation — no backend.
+       Shows inline errors and success toast on valid submit.
+       ============================================================ */
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Clear previous errors
+      document.querySelectorAll(".form__error").forEach(el => el.textContent = "");
+      document.querySelectorAll(".form__input, .form__textarea").forEach(el => el.classList.remove("error"));
+
+      const name = document.getElementById("formName");
+      const email = document.getElementById("formEmail");
+      const message = document.getElementById("formMessage");
+      let isValid = true;
+
+      // Validate name
+      if (!name.value.trim()) {
+        showError(name, "nameError", "Please enter your name");
+        isValid = false;
+      }
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim()) {
+        showError(email, "emailError", "Please enter your email");
+        isValid = false;
+      } else if (!emailRegex.test(email.value.trim())) {
+        showError(email, "emailError", "Please enter a valid email address");
+        isValid = false;
+      }
+
+      // Validate message
+      if (!message.value.trim()) {
+        showError(message, "messageError", "Please enter a message");
+        isValid = false;
+      }
+
+      if (isValid) {
+        // Simulate sending — in reality, you'd POST to an API
+        showToast("Message sent successfully! I'll get back to you soon.");
+        contactForm.reset();
+      }
+    });
+
+    function showError(input, errorId, message) {
+      input.classList.add("error");
+      document.getElementById(errorId).textContent = message;
+    }
+
+    // Clear error on input
+    document.querySelectorAll(".form__input, .form__textarea").forEach(input => {
+      input.addEventListener("input", () => {
+        input.classList.remove("error");
+        const errorEl = input.parentElement.querySelector(".form__error");
+        if (errorEl) errorEl.textContent = "";
+      });
+    });
+
+    /* ============================================================
+       SMOOTH SCROLL FOR NAV LINKS
+       Although CSS scroll-behavior: smooth handles this,
+       we add JS for the mobile menu close behavior and
+       to ensure consistent offset with the sticky nav.
+       ============================================================ */
+    navLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const navHeight = document.querySelector(".nav").offsetHeight;
+            const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({ top: targetPos, behavior: "smooth" });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

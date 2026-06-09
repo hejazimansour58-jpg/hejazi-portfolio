@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Evaluator Workbench</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Full light/dark theming
+       ============================================================ */
+    :root {
+      --bg-primary: #fcfbf9;
+      --bg-secondary: #f2f0eb;
+      --bg-tertiary: #f9f8f6;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9f8f6;
+      --bg-input: #fcfbf9;
+      --bg-nav: rgba(252, 251, 249, 0.9);
+      --bg-code: #1c1917;
+      --bg-code-light: #f2f0eb;
+
+      --text-primary: #1c1917;
+      --text-secondary: #78716c;
+      --text-tertiary: #a8a29e;
+      --text-inverse: #ffffff;
+      --text-code: #e7e5e4;
+
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-subtle: rgba(244, 63, 94, 0.08);
+      --accent-border: rgba(244, 63, 94, 0.2);
+      --accent-glow: rgba(244, 63, 94, 0.15);
+
+      --green: #22c55e;
+      --green-subtle: rgba(34, 197, 94, 0.1);
+      --green-border: rgba(34, 197, 94, 0.3);
+      --yellow: #eab308;
+      --yellow-subtle: rgba(234, 179, 8, 0.1);
+      --yellow-border: rgba(234, 179, 8, 0.3);
+      --blue: #3b82f6;
+      --blue-subtle: rgba(59, 130, 246, 0.1);
+      --blue-border: rgba(59, 130, 246, 0.3);
+      --purple: #8b5cf6;
+      --purple-subtle: rgba(139, 92, 246, 0.1);
+      --purple-border: rgba(139, 92, 246, 0.3);
+
+      --border-primary: #e7e5e4;
+      --border-secondary: #f5f5f4;
+      --border-focus: #d6d3d1;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 300ms;
+      --duration-slow: 500ms;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0c0a09;
+      --bg-secondary: #1c1917;
+      --bg-tertiary: #161412;
+      --bg-card: #1c1917;
+      --bg-card-hover: #292524;
+      --bg-input: #0c0a09;
+      --bg-nav: rgba(12, 10, 9, 0.92);
+      --bg-code: #0c0a09;
+      --bg-code-light: #292524;
+
+      --text-primary: #fafaf9;
+      --text-secondary: #a8a29e;
+      --text-tertiary: #78716c;
+      --text-inverse: #1c1917;
+      --text-code: #d6d3d1;
+
+      --accent: #fb7185;
+      --accent-hover: #f43f5e;
+      --accent-subtle: rgba(251, 113, 133, 0.1);
+      --accent-border: rgba(251, 113, 133, 0.25);
+      --accent-glow: rgba(251, 113, 133, 0.2);
+
+      --green: #4ade80;
+      --green-subtle: rgba(74, 222, 128, 0.1);
+      --green-border: rgba(74, 222, 128, 0.3);
+      --yellow: #facc15;
+      --yellow-subtle: rgba(250, 204, 21, 0.1);
+      --yellow-border: rgba(250, 204, 21, 0.3);
+      --blue: #60a5fa;
+      --blue-subtle: rgba(96, 165, 250, 0.1);
+      --blue-border: rgba(96, 165, 250, 0.3);
+      --purple: #a78bfa;
+      --purple-subtle: rgba(167, 139, 250, 0.1);
+      --purple-border: rgba(167, 139, 250, 0.3);
+
+      --border-primary: #292524;
+      --border-secondary: #1c1917;
+      --border-focus: #44403c;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  color var(--duration-normal) var(--ease-out);
+      min-height: 100vh;
+    }
+
+    ::selection { background: var(--accent); color: var(--text-inverse); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .serif { font-family: 'Instrument Serif', Georgia, serif; }
+    .serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+
+    .container {
+      width: min(90%, 72rem);
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       HEADER / NAV
+       ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-primary);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+    }
+
+    .header__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header__icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--accent);
+      color: var(--text-inverse);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .header__title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .header__subtitle {
+      font-size: 0.65rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.25rem; height: 2.25rem;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      transition: color var(--duration-fast), background-color var(--duration-fast);
+    }
+    .theme-toggle:hover { color: var(--text-primary); background: var(--bg-secondary); }
+    .theme-toggle .iconify { font-size: 1.1rem; }
+    .theme-toggle__sun { display: none; }
+    .theme-toggle__moon { display: block; }
+    [data-theme="dark"] .theme-toggle__sun { display: block; }
+    [data-theme="dark"] .theme-toggle__moon { display: none; }
+
+    .history-btn {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-primary);
+      transition: all var(--duration-fast);
+    }
+    .history-btn:hover { color: var(--text-primary); border-color: var(--text-primary); }
+    .history-btn .iconify { font-size: 0.9rem; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      padding: 4rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .hero__tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.65rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+
+    .hero__tag-dot {
+      width: 5px; height: 5px;
+      background: var(--accent); border-radius: 50%;
+    }
+
+    .hero__title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 400; letter-spacing: -0.03em;
+      line-height: 1.1; margin-bottom: 0.75rem;
+    }
+
+    .hero__desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 34rem;
+      margin-inline: auto; line-height: 1.7;
+    }
+
+    .hero__stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-secondary);
+    }
+
+    .hero__stat { text-align: center; }
+    .hero__stat-num {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.5rem; color: var(--text-primary); display: block;
+    }
+    .hero__stat-label {
+      font-size: 0.65rem; color: var(--text-tertiary);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       TAB NAVIGATION
+       ============================================================ */
+    .tabs {
+      padding: 0;
+      border-bottom: 1px solid var(--border-primary);
+      position: sticky;
+      top: 3.6rem;
+      z-index: 90;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out);
+    }
+
+    .tabs__inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs__inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-tertiary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color var(--duration-fast), border-color var(--duration-fast);
+    }
+    .tab-btn:hover { color: var(--text-secondary); }
+    .tab-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn .iconify { font-size: 1rem; }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section {
+      padding: 3rem 0;
+      display: none;
+    }
+    .section.active { display: block; }
+
+    .section__header {
+      margin-bottom: 2rem;
+    }
+    .section__label {
+      font-size: 0.65rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .section__title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400; letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .section__desc {
+      color: var(--text-secondary);
+      margin-top: 0.5rem; font-size: 0.875rem;
+      max-width: 36rem; line-height: 1.6;
+    }
+
+    /* ============================================================
+       CARDS
+       ============================================================ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  border-color var(--duration-normal) var(--ease-out),
+                  box-shadow var(--duration-normal) var(--ease-out);
+    }
+
+    .card__header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-secondary);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .card__icon {
+      width: 2.25rem; height: 2.25rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-md); font-size: 1rem; flex-shrink: 0;
+    }
+
+    .card__icon--rank { background: var(--purple-subtle); color: var(--purple); }
+    .card__icon--debug { background: var(--green-subtle); color: var(--green); }
+    .card__icon--learn { background: var(--blue-subtle); color: var(--blue); }
+    .card__icon--history { background: var(--yellow-subtle); color: var(--yellow); }
+
+    .card__label { display: flex; flex-direction: column; }
+    .card__name { font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; }
+    .card__hint { font-size: 0.65rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .card__body {
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    /* ============================================================
+       FORM ELEMENTS
+       ============================================================ */
+    .field {
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .field__label {
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .field__input, .field__select {
+      font-family: inherit; font-size: 0.9375rem;
+      color: var(--text-primary); background: var(--bg-input);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem; width: 100%;
+      transition: border-color var(--duration-fast),
+                  box-shadow var(--duration-fast),
+                  background-color var(--duration-normal);
+    }
+    .field__input:focus, .field__select:focus {
+      outline: none;
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+    .field__input::placeholder { color: var(--text-tertiary); }
+    .field__select {
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.25rem;
+    }
+    .field__row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.4rem; font-size: 0.8125rem; font-weight: 600;
+      letter-spacing: 0.02em; padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-md);
+      transition: all var(--duration-normal) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn--primary { background: var(--text-primary); color: var(--text-inverse); }
+    .btn--primary:hover { opacity: 0.85; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn--accent { background: var(--accent); color: var(--text-inverse); }
+    .btn--accent:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn--outline { border: 1px solid var(--border-primary); color: var(--text-secondary); background: transparent; }
+    .btn--outline:hover { border-color: var(--text-primary); color: var(--text-primary); }
+    .btn--green { background: var(--green); color: var(--text-inverse); }
+    .btn--green:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn--ghost { color: var(--text-secondary); padding: 0.4rem 0.6rem; }
+    .btn--ghost:hover { color: var(--text-primary); background: var(--bg-secondary); }
+    .btn .iconify { font-size: 1em; transition: transform var(--duration-normal) var(--ease-out); }
+    .btn:hover .iconify { transform: translateX(2px); }
+
+    .btn-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* ============================================================
+       RESPONSE CARDS (A/B testing)
+       ============================================================ */
+    .response-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .response-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-out);
+      position: relative;
+    }
+    .response-card:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card-hover);
+    }
+    .response-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+    }
+    .response-card.selected--a {
+      border-color: var(--purple);
+      background: var(--purple-subtle);
+    }
+    .response-card.selected--b {
+      border-color: var(--blue);
+      background: var(--blue-subtle);
+    }
+
+    .response-card__badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.5rem; height: 1.5rem;
+      border-radius: 50%; font-size: 0.7rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .response-card__badge--a { background: var(--purple-subtle); color: var(--purple); border: 1px solid var(--purple-border); }
+    .response-card__badge--b { background: var(--blue-subtle); color: var(--blue); border: 1px solid var(--blue-border); }
+
+    .response-card__text {
+      font-size: 0.9375rem; line-height: 1.65; color: var(--text-primary);
+    }
+
+    .response-card__check {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      width: 1.5rem; height: 1.5rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; color: var(--text-inverse);
+      opacity: 0; transform: scale(0.5);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    .response-card.selected .response-card__check {
+      opacity: 1; transform: scale(1);
+    }
+    .response-card.selected--a .response-card__check { background: var(--purple); }
+    .response-card.selected--b .response-card__check { background: var(--blue); }
+
+    /* ============================================================
+       JUSTIFICATION AREA (revealed after selection)
+       ============================================================ */
+    .justification {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height var(--duration-slow) var(--ease-out),
+                  opacity var(--duration-normal) var(--ease-out),
+                  margin var(--duration-normal);
+      margin-top: 0;
+    }
+    .justification.visible {
+      max-height: 20rem; opacity: 1; margin-top: 1rem;
+    }
+
+    /* ============================================================
+       CODE EDITOR
+       ============================================================ */
+    .code-editor {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-primary);
+      transition: border-color var(--duration-fast);
+    }
+    .code-editor:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+
+    .code-editor__bar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-primary);
+      padding: 0.5rem 0.85rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background-color var(--duration-normal) var(--ease-out);
+    }
+
+    .code-editor__dots {
+      display: flex; gap: 5px;
+    }
+    .code-editor__dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-editor__dot--red { background: #ef4444; }
+    .code-editor__dot--yellow { background: #eab308; }
+    .code-editor__dot--green { background: #22c55e; }
+
+    .code-editor__lang {
+      font-size: 0.7rem; font-weight: 500; color: var(--text-tertiary);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .code-editor__textarea {
+      width: 100%;
+      min-height: 8rem;
+      padding: 1rem;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background: var(--bg-code-light);
+      border: none;
+      resize: vertical;
+      tab-size: 2;
+      transition: background-color var(--duration-normal) var(--ease-out);
+    }
+    .code-editor__textarea:focus { outline: none; }
+    .code-editor__textarea::placeholder { color: var(--text-tertiary); }
+
+    .code-error-line {
+      background: var(--accent-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ============================================================
+       SUCCESS / RESULT STATES
+       ============================================================ */
+    .result-banner {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem; font-weight: 500;
+      animation: slideUp var(--duration-slow) var(--ease-out);
+    }
+    .result-banner--success {
+      background: var(--green-subtle);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+    .result-banner--hint {
+      background: var(--yellow-subtle);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow);
+    }
+    .result-banner .iconify { font-size: 1.25rem; flex-shrink: 0; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       HOW IT WORKS — EDUCATIONAL DIAGRAM
+       ============================================================ */
+    .diagram {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; flex-wrap: nowrap;
+      padding: 2rem 0;
+    }
+
+    .diagram__step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.5rem; text-align: center;
+      flex: 1; max-width: 12rem;
+    }
+
+    .diagram__icon {
+      width: 3.5rem; height: 3.5rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-xl); font-size: 1.5rem;
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+    .diagram__step:hover .diagram__icon { transform: scale(1.1); }
+
+    .diagram__icon--human { background: var(--purple-subtle); color: var(--purple); }
+    .diagram__icon--model { background: var(--blue-subtle); color: var(--blue); }
+    .diagram__icon--output { background: var(--green-subtle); color: var(--green); }
+
+    .diagram__title {
+      font-weight: 600; font-size: 0.8125rem;
+    }
+    .diagram__desc {
+      font-size: 0.7rem; color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .diagram__arrow {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-tertiary); font-size: 1.25rem;
+      padding: 0 0.25rem; flex-shrink: 0;
+      margin-bottom: 2rem;
+    }
+
+    /* RLHF explanation cards */
+    .explain-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 1rem;
+    }
+
+    .explain-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    .explain-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-focus);
+    }
+
+    .explain-card__step {
+      font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .explain-card__title {
+      font-weight: 600; font-size: 0.9375rem;
+      margin-bottom: 0.35rem;
+    }
+    .explain-card__text {
+      font-size: 0.8125rem; color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       HISTORY PANEL
+       ============================================================ */
+    .history-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--overlay, rgba(28,25,23,0.6));
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+    }
+    .history-overlay.open { display: flex; }
+
+    .history-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-2xl);
+      width: min(90%, 38rem);
+      max-height: 80vh;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-primary);
+    }
+
+    .history-panel__header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-secondary);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .history-panel__title {
+      font-weight: 600; font-size: 1rem;
+    }
+
+    .history-panel__close {
+      width: 2rem; height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: color var(--duration-fast);
+    }
+    .history-panel__close:hover { color: var(--text-primary); }
+
+    .history-panel__body {
+      padding: 1rem 1.5rem;
+      overflow-y: auto; flex: 1;
+    }
+
+    .history-empty {
+      text-align: center; padding: 2rem 0;
+      color: var(--text-tertiary); font-size: 0.875rem;
+    }
+
+    .history-item {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-secondary);
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    .history-item__meta {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .history-item__type {
+      font-size: 0.6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-sm);
+    }
+    .history-item__type--rank { background: var(--purple-subtle); color: var(--purple); }
+    .history-item__type--debug { background: var(--green-subtle); color: var(--green); }
+    .history-item__time { font-size: 0.7rem; color: var(--text-tertiary); }
+    .history-item__detail {
+      font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;
+    }
+
+    .history-panel__footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-secondary);
+    }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300;
+      background: var(--text-primary); color: var(--text-inverse);
+      padding: 0.65rem 1.15rem; border-radius: var(--radius-md);
+      font-size: 0.8125rem; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(120%); opacity: 0;
+      transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-slow);
+      display: flex; align-items: center; gap: 0.4rem;
+      pointer-events: none;
+    }
+    .toast.visible { transform: translateY(0); opacity: 1; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border-primary);
+      text-align: center;
+      transition: border-color var(--duration-normal) var(--ease-out);
+    }
+    .footer__text {
+      font-size: 0.7rem; color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 767px) {
+      .hero { padding: 2.5rem 0 1.5rem; }
+      .hero__stats { gap: 1rem; flex-wrap: wrap; }
+      .response-grid { grid-template-columns: 1fr; }
+      .field__row { grid-template-columns: 1fr; }
+      .diagram { flex-direction: column; gap: 0.5rem; }
+      .diagram__arrow { transform: rotate(90deg); margin-bottom: 0; }
+      .tab-btn { padding: 0.75rem 1rem; font-size: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <div class="header__brand">
+        <div class="header__icon" aria-hidden="true">
+          <span class="iconify" data-icon="lucide:brain"></span>
+        </div>
+        <div>
+          <div class="header__title serif">LLM Evaluator Workbench</div>
+          <div class="header__subtitle">Teach AI through human feedback</div>
+        </div>
+      </div>
+      <div class="header__actions">
+        <button class="history-btn" id="historyOpenBtn" aria-label="View feedback history">
+          <span class="iconify" data-icon="lucide:clock"></span>
+          History
+          <span id="historyCount" style="background:var(--accent);color:var(--text-inverse);font-size:0.6rem;padding:0.1rem 0.35rem;border-radius:999px;min-width:1rem;text-align:center;display:none">0</span>
+        </button>
+        <button class="theme-toggle" aria-label="Toggle dark mode" id="themeToggle">
+          <span class="iconify theme-toggle__moon" data-icon="lucide:moon"></span>
+          <span class="iconify theme-toggle__sun" data-icon="lucide:sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <p class="hero__tag"><span class="hero__tag-dot" aria-hidden="true"></span> Interactive Demo</p>
+        <h1 class="hero__title serif">How human feedback <span class="serif-italic">trains</span> AI</h1>
+        <p class="hero__desc">Rank responses, fix broken code, and see how your feedback teaches language models to produce better outputs. This is the core loop behind RLHF.</p>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-num" id="statRankings">0</span>
+            <span class="hero__stat-label">Rankings</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" id="statFixes">0</span>
+            <span class="hero__stat-label">Fixes</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" id="statTotal">0</span>
+            <span class="hero__stat-label">Total Feedback</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB NAVIGATION
+         ============================================================ -->
+    <nav class="tabs" aria-label="Tool tabs">
+      <div class="container tabs__inner">
+        <button class="tab-btn active" data-tab="ranking" aria-selected="true" role="tab">
+          <span class="iconify" data-icon="lucide:vote"></span>
+          Pick the Better Response
+        </button>
+        <button class="tab-btn" data-tab="debugging" aria-selected="false" role="tab">
+          <span class="iconify" data-icon="lucide:bug"></span>
+          Debug This Code
+        </button>
+        <button class="tab-btn" data-tab="howitworks" aria-selected="false" role="tab">
+          <span class="iconify" data-icon="lucide:graduation-cap"></span>
+          How It Works
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+         TAB 1: RESPONSE RANKING
+         ============================================================ -->
+    <section class="section active" id="section-ranking" aria-label="Response Ranking">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__label">A/B Testing</p>
+          <h2 class="section__title serif">Pick the Better <span class="serif-italic">Response</span></h2>
+          <p class="section__desc">Compare two LLM responses to the same prompt and choose which one is better. Your preference teaches the model what good output looks like.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div class="card__icon card__icon--rank">
+              <span class="iconify" data-icon="lucide:message-square"></span>
+            </div>
+            <div class="card__label">
+              <span class="card__name">Response Comparison</span>
+              <span class="card__hint">Choose wisely</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <!-- Prompt selector -->
+            <div class="field">
+              <label class="field__label" for="promptSelect">Prompt</label>
+              <select id="promptSelect" class="field__select">
+                <option value="0">Explain what a function is in programming</option>
+                <option value="1">What is the difference between == and === in JavaScript?</option>
+                <option value="2">Explain recursion to a beginner</option>
+              </select>
+            </div>
+
+            <!-- Two response cards -->
+            <div class="response-grid" id="responseGrid">
+              <div class="response-card" id="responseA" data-choice="A" tabindex="0" role="button" aria-label="Select Response A">
+                <span class="response-card__badge response-card__badge--a">A</span>
+                <span class="response-card__check"><span class="iconify" data-icon="lucide:check"></span></span>
+                <p class="response-card__text" id="responseAText"></p>
+              </div>
+              <div class="response-card" id="responseB" data-choice="B" tabindex="0" role="button" aria-label="Select Response B">
+                <span class="response-card__badge response-card__badge--b">B</span>
+                <span class="response-card__check"><span class="iconify" data-icon="lucide:check"></span></span>
+                <p class="response-card__text" id="responseBText"></p>
+              </div>
+            </div>
+
+            <!-- Justification (hidden until a choice is made) -->
+            <div class="justification" id="justification">
+              <div class="field">
+                <label class="field__label" for="justificationText">Why is this response better? (justification)</label>
+                <textarea id="justificationText" class="field__input" style="min-height:5rem;resize:vertical" placeholder="Explain your reasoning — this helps the model learn what makes a good response…"></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--accent" id="submitFeedback">
+                  <span class="iconify" data-icon="lucide:send"></span>
+                  Submit Feedback
+                </button>
+                <button class="btn btn--ghost" id="resetRanking">
+                  <span class="iconify" data-icon="lucide:rotate-ccw"></span>
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Result banner (hidden until feedback submitted) -->
+            <div id="rankingResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: CODE DEBUGGER
+         ============================================================ -->
+    <section class="section" id="section-debugging" aria-label="Code Debugger">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__label">Code Fixing</p>
+          <h2 class="section__title serif">Debug This <span class="serif-italic">Code</span></h2>
+          <p class="section__desc">Fix the broken code below. When you correct it, the model learns from your fix and writes better code next time.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div class="card__icon card__icon--debug">
+              <span class="iconify" data-icon="lucide:code"></span>
+            </div>
+            <div class="card__label">
+              <span class="card__name">Code Debugger</span>
+              <span class="card__hint">Fix the bug</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <!-- Language selector -->
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="langSelect">Language</label>
+                <select id="langSelect" class="field__select">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label">Difficulty</label>
+                <div style="display:flex;align-items:center;gap:0.4rem;padding-top:0.2rem">
+                  <span style="font-size:0.8125rem;color:var(--yellow);display:flex;gap:2px">
+                    <span class="iconify" data-icon="lucide:star" style="font-size:0.85rem"></span>
+                    <span class="iconify" data-icon="lucide:star" style="font-size:0.85rem;opacity:0.3"></span>
+                    <span class="iconify" data-icon="lucide:star" style="font-size:0.85rem;opacity:0.3"></span>
+                  </span>
+                  <span style="font-size:0.7rem;color:var(--text-tertiary)">Beginner</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hint about the bug -->
+            <div id="bugHint" style="background:var(--yellow-subtle);border:1px solid var(--yellow-border);border-radius:var(--radius-md);padding:0.6rem 0.85rem;font-size:0.8125rem;color:var(--yellow);display:flex;align-items:center;gap:0.4rem">
+              <span class="iconify" data-icon="lucide:lightbulb" style="font-size:1rem;flex-shrink:0"></span>
+              <span id="bugHintText"></span>
+            </div>
+
+            <!-- Code editor -->
+            <div class="code-editor">
+              <div class="code-editor__bar">
+                <div class="code-editor__dots">
+                  <span class="code-editor__dot code-editor__dot--red"></span>
+                  <span class="code-editor__dot code-editor__dot--yellow"></span>
+                  <span class="code-editor__dot code-editor__dot--green"></span>
+                </div>
+                <span class="code-editor__lang" id="codeEditorLang">Python</span>
+              </div>
+              <textarea
+                id="codeEditor"
+                class="code-editor__textarea"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Code editor"
+              ></textarea>
+            </div>
+
+            <!-- Test / Submit -->
+            <div class="btn-row">
+              <button class="btn btn--green" id="testFix">
+                <span class="iconify" data-icon="lucide:play"></span>
+                Test My Fix
+              </button>
+              <button class="btn btn--ghost" id="resetCode">
+                <span class="iconify" data-icon="lucide:rotate-ccw"></span>
+                Reset Code
+              </button>
+            </div>
+
+            <!-- Result -->
+            <div id="debugResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: HOW IT WORKS
+         ============================================================ -->
+    <section class="section" id="section-howitworks" aria-label="How It Works">
+      <div class="container">
+        <div class="section__header" style="text-align:center;max-width:36rem;margin-inline:auto">
+          <p class="section__label">Education</p>
+          <h2 class="section__title serif">How Human Feedback <span class="serif-italic">Trains</span> AI</h2>
+          <p class="section__desc" style="margin-inline:auto">When you pick better responses and fix broken code, you're teaching the AI. This is called RLHF — Reinforcement Learning from Human Feedback.</p>
+        </div>
+
+        <!-- Diagram -->
+        <div class="diagram">
+          <div class="diagram__step">
+            <div class="diagram__icon diagram__icon--human">
+              <span class="iconify" data-icon="lucide:user"></span>
+            </div>
+            <span class="diagram__title">Human Feedback</span>
+            <span class="diagram__desc">You rank responses and fix code errors</span>
+          </div>
+          <div class="diagram__arrow">
+            <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </div>
+          <div class="diagram__step">
+            <div class="diagram__icon diagram__icon--model">
+              <span class="iconify" data-icon="lucide:brain"></span>
+            </div>
+            <span class="diagram__title">Model Improves</span>
+            <span class="diagram__desc">Reward model learns what "good" means</span>
+          </div>
+          <div class="diagram__arrow">
+            <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </div>
+          <div class="diagram__step">
+            <div class="diagram__icon diagram__icon--output">
+              <span class="iconify" data-icon="lucide:sparkles"></span>
+            </div>
+            <span class="diagram__title">Better Responses</span>
+            <span class="diagram__desc">Model generates higher quality outputs</span>
+          </div>
+        </div>
+
+        <!-- Detailed explanation cards -->
+        <div class="explain-grid" style="margin-top:2rem">
+          <div class="explain-card">
+            <p class="explain-card__step">Step 1</p>
+            <h3 class="explain-card__title">Collect Human Preferences</h3>
+            <p class="explain-card__text">Humans compare multiple LLM outputs and pick the best one. This creates a dataset of preferences — "Response A is better than Response B for this prompt."</p>
+          </div>
+          <div class="explain-card">
+            <p class="explain-card__step">Step 2</p>
+            <h3 class="explain-card__title">Train a Reward Model</h3>
+            <p class="explain-card__text">The preference dataset trains a separate reward model that learns to score outputs. Over time, it internalizes what humans consider good — accuracy, clarity, safety.</p>
+          </div>
+          <div class="explain-card">
+            <p class="explain-card__step">Step 3</p>
+            <h3 class="explain-card__title">Optimize with RL</h3>
+            <p class="explain-card__text">The LLM is fine-tuned using reinforcement learning to maximize the reward model's scores. This pushes the model toward generating outputs humans would prefer.</p>
+          </div>
+          <div class="explain-card">
+            <p class="explain-card__step">Step 4</p>
+            <h3 class="explain-card__title">Iterate &amp; Improve</h3>
+            <p class="explain-card__text">The cycle repeats — new human feedback refines the reward model, which further improves the LLM. Each round makes the model a little better.</p>
+          </div>
+        </div>
+
+        <!-- Key insight -->
+        <div style="margin-top:2rem;background:var(--accent-subtle);border:1px solid var(--accent-border);border-radius:var(--radius-xl);padding:1.5rem;text-align:center">
+          <p style="font-size:1.25rem;font-weight:500;margin-bottom:0.35rem">
+            <span class="serif-italic" style="font-size:1.5rem">Your feedback is the signal</span> that turns a language model from a text generator into a helpful assistant.
+          </p>
+          <p style="font-size:0.8125rem;color:var(--text-secondary)">Without human feedback, LLMs have no way to know which of their outputs are actually useful.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__text">&copy; 2025 LLM Evaluator Workbench — A demonstration of RLHF. No real API calls. All feedback stored locally.</p>
+    </div>
+  </footer>
+
+  <!-- History overlay -->
+  <div class="history-overlay" id="historyOverlay" role="dialog" aria-label="Feedback history">
+    <div class="history-panel">
+      <div class="history-panel__header">
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="iconify" data-icon="lucide:clock" style="color:var(--yellow)"></span>
+          <span class="history-panel__title">Feedback History</span>
+        </div>
+        <button class="history-panel__close" id="historyCloseBtn" aria-label="Close history">
+          <span class="iconify" data-icon="lucide:x" style="font-size:1.1rem"></span>
+        </button>
+      </div>
+      <div class="history-panel__body" id="historyList"></div>
+      <div class="history-panel__footer">
+        <button class="btn btn--outline" id="clearHistory" style="width:100%">
+          <span class="iconify" data-icon="lucide:trash-2"></span>
+          Clear All History
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="iconify" data-icon="lucide:check-circle"></span>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    /* ============================================================
+       THEME TOGGLE
+       ============================================================ */
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+    }
+
+    const stored = localStorage.getItem("llmwb-theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(stored || (systemDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("llmwb-theme", next);
+    });
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3000);
+    }
+
+    /* ============================================================
+       TAB NAVIGATION
+       ============================================================ */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".section");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        sections.forEach(s => s.classList.remove("active"));
+        document.getElementById(`section-${target}`).classList.add("active");
+      });
+    });
+
+    /* ============================================================
+       LOCALSTORAGE HELPERS
+       ============================================================ */
+    const STORAGE_KEY = "llmwb-history";
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch { return []; }
+    }
+
+    function saveHistory(item) {
+      const history = getHistory();
+      history.unshift({ ...item, time: new Date().toISOString() });
+      // Keep last 50 entries
+      if (history.length > 50) history.length = 50;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+      updateStats();
+      updateHistoryCount();
+    }
+
+    function clearAllHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateStats();
+      updateHistoryCount();
+      renderHistory();
+    }
+
+    function updateStats() {
+      const history = getHistory();
+      const rankings = history.filter(h => h.type === "ranking").length;
+      const fixes = history.filter(h => h.type === "debug").length;
+      document.getElementById("statRankings").textContent = rankings;
+      document.getElementById("statFixes").textContent = fixes;
+      document.getElementById("statTotal").textContent = history.length;
+    }
+
+    function updateHistoryCount() {
+      const count = getHistory().length;
+      const badge = document.getElementById("historyCount");
+      if (count > 0) {
+        badge.textContent = count;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    updateStats();
+    updateHistoryCount();
+
+    /* ============================================================
+       HISTORY PANEL
+       ============================================================ */
+    const historyOverlay = document.getElementById("historyOverlay");
+
+    document.getElementById("historyOpenBtn").addEventListener("click", () => {
+      renderHistory();
+      historyOverlay.classList.add("open");
+    });
+
+    document.getElementById("historyCloseBtn").addEventListener("click", () => {
+      historyOverlay.classList.remove("open");
+    });
+
+    historyOverlay.addEventListener("click", (e) => {
+      if (e.target === historyOverlay) historyOverlay.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && historyOverlay.classList.contains("open")) {
+        historyOverlay.classList.remove("open");
+      }
+    });
+
+    document.getElementById("clearHistory").addEventListener("click", () => {
+      clearAllHistory();
+      showToast("History cleared");
+    });
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const history = getHistory();
+
+      if (history.length === 0) {
+        list.innerHTML = '<div class="history-empty"><span class="iconify" data-icon="lucide:inbox" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:0.5rem"></span>No feedback yet. Start ranking or debugging!</div>';
+        return;
+      }
+
+      list.innerHTML = history.map(item => {
+        const typeClass = item.type === "ranking" ? "rank" : "debug";
+        const typeLabel = item.type === "ranking" ? "Ranking" : "Debug";
+        const time = new Date(item.time).toLocaleString();
+        return `
+          <div class="history-item">
+            <div class="history-item__meta">
+              <span class="history-item__type history-item__type--${typeClass}">${typeLabel}</span>
+              <span class="history-item__time">${time}</span>
+            </div>
+            <div class="history-item__detail">${item.detail}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       FEATURE 1: RESPONSE RANKING (A/B Testing)
+       Pre-written prompt/response pairs for demonstration
+       ============================================================ */
+    const PROMPTS = [
+      {
+        prompt: "Explain what a function is in programming",
+        responseA: "A function is a reusable block of code that performs a specific task. It takes inputs (parameters), processes them, and optionally returns a result. Functions help organize code, reduce repetition, and make programs easier to maintain.",
+        responseB: "Functions are like recipes — you write the instructions once, then use them anytime you need. Instead of copying the same code over and over, you just call the function by name. They can take ingredients (arguments) and give you back a finished dish (return value)."
+      },
+      {
+        prompt: "What is the difference between == and === in JavaScript?",
+        responseA: "The == operator checks for equality after type coercion, meaning it converts the values to the same type before comparing. The === operator checks for strict equality without type coercion. For example, 5 == '5' is true but 5 === '5' is false.",
+        responseB: "== means equals and === means really equals. You should always use === because == can be confusing. That's basically it.",
+      },
+      {
+        prompt: "Explain recursion to a beginner",
+        responseA: "Recursion is when a function solves a problem by calling itself with a smaller version of the same problem. Think of Russian nesting dolls — each doll contains a smaller doll inside. The process continues until you reach the smallest doll (the base case), which stops the recursion.",
+        responseB: "Recursion is a function that calls itself. You need a base case so it doesn't loop forever. It's useful for things like factorials and tree traversal. For example, factorial(5) = 5 * factorial(4), and so on until factorial(1) = 1."
+      }
+    ];
+
+    const promptSelect = document.getElementById("promptSelect");
+    const responseAText = document.getElementById("responseAText");
+    const responseBText = document.getElementById("responseBText");
+    const responseA = document.getElementById("responseA");
+    const responseB = document.getElementById("responseB");
+    const justification = document.getElementById("justification");
+    const justificationText = document.getElementById("justificationText");
+    const rankingResult = document.getElementById("rankingResult");
+
+    let selectedChoice = null;
+
+    function loadPrompt() {
+      const idx = parseInt(promptSelect.value, 10);
+      const data = PROMPTS[idx];
+      responseAText.textContent = data.responseA;
+      responseBText.textContent = data.responseB;
+      resetRanking();
+    }
+
+    function resetRanking() {
+      selectedChoice = null;
+      responseA.className = "response-card";
+      responseB.className = "response-card";
+      justification.classList.remove("visible");
+      justificationText.value = "";
+      rankingResult.innerHTML = "";
+    }
+
+    promptSelect.addEventListener("change", loadPrompt);
+
+    // Click handlers for response cards
+    function selectResponse(choice) {
+      selectedChoice = choice;
+      responseA.className = "response-card" + (choice === "A" ? " selected selected--a" : "");
+      responseB.className = "response-card" + (choice === "B" ? " selected selected--b" : "");
+      justification.classList.add("visible");
+      rankingResult.innerHTML = "";
+    }
+
+    responseA.addEventListener("click", () => selectResponse("A"));
+    responseB.addEventListener("click", () => selectResponse("B"));
+
+    // Keyboard support
+    responseA.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectResponse("A"); } });
+    responseB.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectResponse("B"); } });
+
+    // Submit feedback
+    document.getElementById("submitFeedback").addEventListener("click", () => {
+      if (!selectedChoice) {
+        showToast("Select a response first");
+        return;
+      }
+
+      const idx = parseInt(promptSelect.value, 10);
+      const prompt = PROMPTS[idx].prompt;
+      const justification = justificationText.value.trim();
+
+      // Save to history
+      saveHistory({
+        type: "ranking",
+        detail: `Preferred Response ${selectedChoice} for "${prompt}"${justification ? ': "' + justification.substring(0, 80) + (justification.length > 80 ? '…' : '') + '"' : ''}`
+      });
+
+      // Show success
+      rankingResult.innerHTML = `
+        <div class="result-banner result-banner--success">
+          <span class="iconify" data-icon="lucide:check-circle"></span>
+          <span>Model learned from your preference! Response ${selectedChoice} has been recorded as the better output.</span>
+        </div>
+      `;
+
+      showToast("Model learned from your preference!");
+    });
+
+    document.getElementById("resetRanking").addEventListener("click", resetRanking);
+
+    // Initialize
+    loadPrompt();
+
+    /* ============================================================
+       FEATURE 2: CODE DEBUGGER
+       Pre-written broken code examples with validation
+       ============================================================ */
+    const CODE_EXAMPLES = {
+      python: {
+        broken: "def add(a b):\n    return a + b",
+        hint: "Look at the parameter list — something is missing between 'a' and 'b'.",
+        // Validation: code must have a comma between parameters
+        validate: (code) => {
+          // Check for comma in function definition
+          const funcMatch = code.match(/def\s+add\s*\(([^)]+)\)/);
+          if (!funcMatch) return { correct: false, hint: "Make sure the function definition is intact: def add(a, b):" };
+          const params = funcMatch[1];
+          if (!params.includes(",")) return { correct: false, hint: "Parameters need to be separated by a comma." };
+          // Also check colon
+          if (!code.includes(":")) return { correct: false, hint: "Don't forget the colon at the end of the def line." };
+          // Check return statement
+          if (!code.includes("return")) return { correct: false, hint: "The function should still return the sum." };
+          return { correct: true };
+        }
+      },
+      javascript: {
+        broken: "function multiply(x, y {\n  return x * y;\n}",
+        hint: "Look at the function's parameter list — there's a missing closing parenthesis.",
+        validate: (code) => {
+          // Check for balanced parentheses
+          const openParens = (code.match(/\(/g) || []).length;
+          const closeParens = (code.match(/\)/g) || []).length;
+          if (openParens !== closeParens) return { correct: false, hint: "Check that every opening parenthesis has a matching closing one." };
+          // Check for balanced braces
+          const openBraces = (code.match(/\{/g) || []).length;
+          const closeBraces = (code.match(/\}/g) || []).length;
+          if (openBraces !== closeBraces) return { correct: false, hint: "Check that every opening brace has a matching closing one." };
+          // Check return statement
+          if (!code.includes("return")) return { correct: false, hint: "The function should still return the product." };
+          return { correct: true };
+        }
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const codeEditor = document.getElementById("codeEditor");
+    const codeEditorLang = document.getElementById("codeEditorLang");
+    const bugHintText = document.getElementById("bugHintText");
+    const debugResult = document.getElementById("debugResult");
+
+    function loadCode() {
+      const lang = langSelect.value;
+      const example = CODE_EXAMPLES[lang];
+      codeEditor.value = example.broken;
+      codeEditorLang.textContent = lang === "python" ? "Python" : "JavaScript";
+      bugHintText.textContent = example.hint;
+      debugResult.innerHTML = "";
+    }
+
+    langSelect.addEventListener("change", loadCode);
+    document.getElementById("resetCode").addEventListener("click", loadCode);
+
+    // Test fix
+    document.getElementById("testFix").addEventListener("click", () => {
+      const lang = langSelect.value;
+      const code = codeEditor.value;
+      const result = CODE_EXAMPLES[lang].validate(code);
+
+      if (result.correct) {
+        debugResult.innerHTML = `
+          <div class="result-banner result-banner--success">
+            <span class="iconify" data-icon="lucide:check-circle"></span>
+            <span>Model learned from your fix! It will write better code next time.</span>
+          </div>
+        `;
+
+        saveHistory({
+          type: "debug",
+          detail: `Fixed ${lang === "python" ? "Python" : "JavaScript"} code: "${code.replace(/\n/g, " ").substring(0, 60)}…"`
+        });
+
+        showToast("Model learned from your fix!");
+      } else {
+        debugResult.innerHTML = `
+          <div class="result-banner result-banner--hint">
+            <span class="iconify" data-icon="lucide:lightbulb"></span>
+            <span>Not quite — ${result.hint}</span>
+          </div>
+        `;
+      }
+    });
+
+    // Initialize
+    loadCode();
+
+    /* ============================================================
+       KEYBOARD: Tab key in code editor inserts spaces
+       ============================================================ */
+    codeEditor.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = codeEditor.selectionStart;
+        const end = codeEditor.selectionEnd;
+        codeEditor.value = codeEditor.value.substring(0, start) + "  " + codeEditor.value.substring(end);
+        codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+      }
+    });
+  </script>
+</body>
+</html>

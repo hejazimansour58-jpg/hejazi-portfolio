@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SageArena — Where Champions Play & Friends Gather</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — SageArena Brand Palette
+       Deep green + gold + charcoal + white
+       ============================================================ */
+    :root {
+      --green-900: #0d3b1e;
+      --green-800: #14532d;
+      --green-700: #1a6b3c;
+      --green-600: #1e7e46;
+      --green-500: #22884a;
+      --green-400: #34a85a;
+      --green-300: #5ec77a;
+      --green-200: #a7e8b8;
+      --green-100: #d4f5dc;
+      --green-50:  #ecfdf3;
+
+      --gold-900: #7a5800;
+      --gold-800: #92690a;
+      --gold-700: #a67c0a;
+      --gold-600: #b8860b;
+      --gold-500: #c9a227;
+      --gold-400: #d4b44a;
+      --gold-300: #e0c76e;
+      --gold-200: #f0dca0;
+      --gold-100: #fdf4d8;
+      --gold-50:  #fffbeb;
+
+      --charcoal: #1a1a2e;
+      --charcoal-light: #2d2d44;
+      --charcoal-mid: #40405a;
+
+      --white: #ffffff;
+      --off-white: #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-400: #ced4da;
+      --gray-500: #868e96;
+      --gray-600: #6c757d;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --gray-900: #212529;
+
+      --accent: var(--gold-500);
+      --accent-hover: var(--gold-600);
+
+      --bg-body: var(--off-white);
+      --bg-card: var(--white);
+      --bg-dark: var(--charcoal);
+      --bg-hero: var(--green-900);
+
+      --text-dark: var(--charcoal);
+      --text-light: var(--white);
+      --text-muted: var(--gray-600);
+      --text-muted-light: var(--gray-400);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+      --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+      --shadow-gold: 0 4px 20px rgba(201, 162, 39, 0.3);
+      --shadow-green: 0 4px 20px rgba(34, 136, 74, 0.3);
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration: 300ms;
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--green-500); color: var(--white); }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-500);
+      outline-offset: 2px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul, ol { list-style: none; }
+
+    .container {
+      width: min(90%, 75rem);
+      max-width: 75rem;
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .text-gold { color: var(--gold-500); }
+    .text-green { color: var(--green-500); }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--gold-500);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-tag i { font-size: 0.65rem; }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 36rem; line-height: 1.7;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header .section-desc {
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; font-weight: 700; font-size: 0.9rem;
+      padding: 0.85rem 1.75rem; border-radius: var(--radius-md);
+      transition: all var(--duration) var(--ease);
+      white-space: nowrap; letter-spacing: 0.01em;
+    }
+
+    .btn--primary {
+      background: var(--gold-500); color: var(--charcoal);
+      box-shadow: var(--shadow-gold);
+    }
+    .btn--primary:hover {
+      background: var(--gold-400);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(201, 162, 39, 0.4);
+    }
+
+    .btn--green {
+      background: var(--green-500); color: var(--white);
+      box-shadow: var(--shadow-green);
+    }
+    .btn--green:hover {
+      background: var(--green-400);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(34, 136, 74, 0.4);
+    }
+
+    .btn--dark {
+      background: var(--charcoal); color: var(--white);
+    }
+    .btn--dark:hover {
+      background: var(--charcoal-light);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline {
+      border: 2px solid var(--white); color: var(--white);
+      background: transparent;
+    }
+    .btn--outline:hover {
+      background: var(--white); color: var(--charcoal);
+    }
+
+    .btn--outline-gold {
+      border: 2px solid var(--gold-500); color: var(--gold-500);
+      background: transparent;
+    }
+    .btn--outline-gold:hover {
+      background: var(--gold-500); color: var(--charcoal);
+    }
+
+    .btn--sm {
+      padding: 0.55rem 1.15rem; font-size: 0.8rem;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13, 59, 30, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: background var(--duration), box-shadow var(--duration);
+    }
+
+    .nav.scrolled {
+      background: rgba(13, 59, 30, 0.98);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav__inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .nav__logo {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .nav__logo-icon {
+      width: 2.5rem; height: 2.5rem;
+      background: var(--gold-500);
+      color: var(--charcoal);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900;
+    }
+
+    .nav__logo-text {
+      font-weight: 800; font-size: 1.3rem;
+      color: var(--white); letter-spacing: -0.02em;
+    }
+
+    .nav__logo-text span { color: var(--gold-500); }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 1.75rem;
+    }
+
+    .nav__link {
+      font-size: 0.85rem; font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      transition: color var(--duration);
+      position: relative;
+    }
+
+    .nav__link:hover,
+    .nav__link.active {
+      color: var(--gold-500);
+    }
+
+    .nav__link::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; width: 0; height: 2px;
+      background: var(--gold-500);
+      transition: width var(--duration) var(--ease);
+    }
+
+    .nav__link:hover::after,
+    .nav__link.active::after { width: 100%; }
+
+    .nav__cta {
+      display: none;
+    }
+
+    .nav__mobile-toggle {
+      display: none;
+      color: var(--white); font-size: 1.3rem;
+      width: 2.5rem; height: 2.5rem;
+      align-items: center; justify-content: center;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(13, 59, 30, 0.97);
+      backdrop-filter: blur(8px);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--white); padding: 0.5rem 0;
+      transition: color var(--duration);
+    }
+    .mobile-menu a:hover { color: var(--gold-500); }
+
+    .mobile-menu__close {
+      position: absolute; top: 1rem; right: 1.5rem;
+      color: var(--white); font-size: 1.5rem;
+      width: 3rem; height: 3rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--charcoal) 60%, var(--green-800) 100%);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding-top: 4rem;
+    }
+
+    .hero__bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/sagearena-pitch/1600/900.jpg') center/cover no-repeat;
+      opacity: 0.2;
+    }
+
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,59,30,0.85) 0%, rgba(26,26,46,0.8) 60%, rgba(20,83,45,0.85) 100%);
+    }
+
+    /* Decorative elements */
+    .hero__deco {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .hero__deco--1 {
+      width: 400px; height: 400px;
+      background: var(--green-400);
+      top: -100px; right: -100px;
+    }
+    .hero__deco--2 {
+      width: 300px; height: 300px;
+      background: var(--gold-500);
+      bottom: -50px; left: -80px;
+    }
+
+    .hero__content {
+      position: relative; z-index: 2;
+      padding: 4rem 0;
+    }
+
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201, 162, 39, 0.15);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      color: var(--gold-400);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__badge i { font-size: 0.7rem; }
+
+    .hero__title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      max-width: 40rem;
+    }
+
+    .hero__title span {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero__desc {
+      font-size: 1.15rem; line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      max-width: 32rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero__actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .hero__stats {
+      display: flex; gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero__stat-num {
+      font-size: 2rem; font-weight: 800;
+      color: var(--gold-500);
+      display: block;
+    }
+
+    .hero__stat-label {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       SERVICES
+       ============================================================ */
+    .services {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all var(--duration) var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-500), var(--gold-500));
+      transform: scaleX(0);
+      transition: transform var(--duration) var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card__icon {
+      width: 3.5rem; height: 3.5rem;
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.4rem;
+    }
+
+    .service-card__icon--pitch { background: var(--green-100); color: var(--green-700); }
+    .service-card__icon--pool { background: var(--gold-100); color: var(--gold-800); }
+    .service-card__icon--food { background: #fee2e2; color: #dc2626; }
+    .service-card__icon--cards { background: #ede9fe; color: #7c3aed; }
+    .service-card__icon--board { background: #dbeafe; color: #2563eb; }
+
+    .service-card__title {
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-card__desc {
+      font-size: 0.85rem; color: var(--text-muted);
+      line-height: 1.55; margin-bottom: 1rem;
+    }
+
+    .service-card__note {
+      font-size: 0.7rem; color: var(--gold-700);
+      background: var(--gold-50);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       BOOKING
+       ============================================================ */
+    .booking {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--charcoal) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking__deco {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .booking__deco--1 { background: var(--green-400); top: -200px; right: -200px; }
+    .booking__deco--2 { background: var(--gold-500); bottom: -200px; left: -200px; }
+
+    .booking .section-title { color: var(--white); }
+    .booking .section-desc { color: rgba(255,255,255,0.6); }
+
+    .booking__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      position: relative; z-index: 2;
+    }
+
+    .booking__form-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .booking__form {
+      display: flex; flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .form-input, .form-select {
+      font-family: inherit; font-size: 0.95rem;
+      color: var(--white);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      width: 100%;
+      transition: border-color var(--duration), box-shadow var(--duration);
+    }
+
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+    }
+
+    .form-select {
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='rgba(255,255,255,0.5)' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-select option {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-error {
+      font-size: 0.75rem; color: #f87171;
+      min-height: 0;
+    }
+
+    /* Ticket result */
+    .ticket-result {
+      display: none;
+      animation: ticketSlide 0.5s var(--ease);
+    }
+
+    .ticket-result.visible { display: block; }
+
+    @keyframes ticketSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ticket {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+    }
+
+    .ticket__header {
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      padding: 1.5rem 2rem;
+      color: var(--white);
+      position: relative;
+    }
+
+    .ticket__header h3 {
+      font-size: 1.15rem; font-weight: 700;
+    }
+
+    .ticket__header p {
+      font-size: 0.8rem; opacity: 0.8;
+    }
+
+    .ticket__badge {
+      position: absolute; top: 1rem; right: 1.5rem;
+      background: var(--gold-500); color: var(--charcoal);
+      font-size: 0.65rem; font-weight: 800;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .ticket__body {
+      padding: 1.5rem 2rem;
+    }
+
+    .ticket__row {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px dashed var(--gray-200);
+    }
+
+    .ticket__row:last-child { border-bottom: none; }
+
+    .ticket__key {
+      font-size: 0.8rem; color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ticket__value {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .ticket__id {
+      color: var(--green-700);
+      font-family: 'Courier New', monospace;
+    }
+
+    .ticket__actions {
+      padding: 0 2rem 1.5rem;
+      display: flex; gap: 0.75rem;
+    }
+
+    /* Dashed separator with circles (real ticket look) */
+    .ticket__tear {
+      position: relative;
+      border: none;
+      height: 1px;
+      margin: 0;
+    }
+
+    .ticket__tear::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 0; right: 0;
+      border-top: 2px dashed var(--gray-200);
+    }
+
+    .ticket__tear::after {
+      content: '';
+      position: absolute;
+      top: -8px; left: -8px; right: -8px;
+      height: 16px;
+      background:
+        radial-gradient(circle at -8px center, var(--white) 6px, transparent 6px),
+        radial-gradient(circle at calc(100% + 8px) center, var(--white) 6px, transparent 6px);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    /* Bookings list */
+    .bookings-list {
+      margin-top: 2rem;
+    }
+
+    .bookings-list__title {
+      font-size: 0.85rem; font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .bookings-list__item {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .bookings-list__id {
+      font-family: 'Courier New', monospace;
+      color: var(--gold-400); font-weight: 600;
+    }
+
+    /* ============================================================
+       GALLERY
+       ============================================================ */
+    .gallery {
+      padding: 6rem 0;
+      background: var(--gray-100);
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+    }
+
+    .gallery-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .gallery-card:hover img { transform: scale(1.08); }
+
+    .gallery-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,59,30,0.85) 0%, transparent 60%);
+      display: flex; align-items: flex-end;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity var(--duration);
+    }
+
+    .gallery-card:hover .gallery-card__overlay { opacity: 1; }
+
+    .gallery-card__label {
+      color: var(--white); font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Span 2 columns for featured */
+    .gallery-card--featured {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .about {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about__image {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about__image img {
+      width: 100%; aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .about__image-accent {
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 8rem; height: 8rem;
+      background: var(--gold-500);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: var(--charcoal);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about__content {
+      display: flex; flex-direction: column;
+      gap: 2rem;
+    }
+
+    .about__block h3 {
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .about__block h3 i {
+      color: var(--gold-500);
+    }
+
+    .about__block p {
+      font-size: 0.95rem; color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    .testimonials {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, var(--green-900), var(--charcoal));
+      position: relative;
+    }
+
+    .testimonials .section-title { color: var(--white); }
+    .testimonials .section-desc { color: rgba(255,255,255,0.6); }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 1.5rem;
+      position: relative; z-index: 2;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: all var(--duration) var(--ease);
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-card__stars {
+      color: var(--gold-400); font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card__text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .testimonial-card__author {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .testimonial-card__avatar {
+      width: 2.75rem; height: 2.75rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-500);
+    }
+
+    .testimonial-card__name {
+      font-weight: 700; font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .testimonial-card__role {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .faq__list {
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+
+    .faq__item {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      transition: box-shadow var(--duration);
+    }
+
+    .faq__item:hover { box-shadow: var(--shadow-sm); }
+
+    .faq__question {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.5rem;
+      font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; width: 100%;
+      text-align: left;
+      color: var(--charcoal);
+      transition: color var(--duration);
+    }
+
+    .faq__question:hover { color: var(--green-700); }
+
+    .faq__question i {
+      transition: transform var(--duration) var(--ease);
+      color: var(--gold-500);
+    }
+
+    .faq__item.open .faq__question i {
+      transform: rotate(180deg);
+    }
+
+    .faq__answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height var(--duration) var(--ease),
+                  padding var(--duration);
+    }
+
+    .faq__item.open .faq__answer {
+      max-height: 12rem;
+    }
+
+    .faq__answer-inner {
+      padding: 0 1.5rem 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    .contact {
+      padding: 6rem 0;
+      background: var(--gray-100);
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact__info {
+      display: flex; flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact__item {
+      display: flex; align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact__item-icon {
+      width: 2.75rem; height: 2.75rem;
+      background: var(--green-100);
+      color: var(--green-700);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+
+    .contact__item-label {
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin-bottom: 0.15rem;
+    }
+
+    .contact__item-value {
+      font-weight: 600; font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+
+    .contact__socials {
+      display: flex; gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact__social {
+      width: 2.75rem; height: 2.75rem;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--duration);
+    }
+
+    .contact__social:hover {
+      background: var(--green-500);
+      border-color: var(--green-500);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .contact__map {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      background: var(--green-50);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .contact__map-placeholder {
+      text-align: center; color: var(--text-muted);
+    }
+
+    .contact__map-placeholder i {
+      font-size: 3rem; color: var(--green-300);
+      margin-bottom: 0.5rem; display: block;
+    }
+
+    /* ============================================================
+       NEWSLETTER
+       ============================================================ */
+    .newsletter {
+      padding: 4rem 0;
+      background: var(--gold-500);
+    }
+
+    .newsletter__inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+
+    .newsletter__text h3 {
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--charcoal); margin-bottom: 0.25rem;
+    }
+
+    .newsletter__text p {
+      font-size: 0.9rem; color: rgba(26,26,46,0.7);
+    }
+
+    .newsletter__form {
+      display: flex; gap: 0.5rem;
+    }
+
+    .newsletter__input {
+      font-family: inherit; font-size: 0.9rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(26,26,46,0.15);
+      background: var(--white);
+      min-width: 16rem;
+      transition: border-color var(--duration);
+    }
+
+    .newsletter__input:focus {
+      outline: none;
+      border-color: var(--charcoal);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--charcoal);
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer__brand-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin-top: 0.75rem;
+      max-width: 20rem;
+    }
+
+    .footer__heading {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold-500);
+      margin-bottom: 1rem;
+    }
+
+    .footer__link {
+      display: block; font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      padding: 0.3rem 0;
+      transition: color var(--duration);
+    }
+
+    .footer__link:hover { color: var(--white); }
+
+    .footer__bottom {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ============================================================
+       BACK TO TOP
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 90;
+      width: 3rem; height: 3rem;
+      background: var(--green-500);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-green);
+      opacity: 0; visibility: hidden;
+      transform: translateY(8px);
+      transition: all var(--duration) var(--ease);
+    }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--green-400);
+      transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(120%);
+      z-index: 300;
+      background: var(--charcoal); color: var(--white);
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem; font-weight: 600;
+      box-shadow: var(--shadow-xl);
+      opacity: 0;
+      transition: transform var(--duration) var(--ease), opacity var(--duration);
+      display: flex; align-items: center; gap: 0.5rem;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast i { color: var(--gold-500); }
+
+    /* ============================================================
+       PRINT STYLES (ticket only)
+       ============================================================ */
+    @media print {
+      body * { visibility: hidden; }
+      .ticket, .ticket * { visibility: visible; }
+      .ticket {
+        position: absolute; top: 2rem; left: 2rem;
+        width: 90%; max-width: 28rem;
+        box-shadow: none;
+      }
+      .ticket__actions { display: none !important; }
+      .back-to-top, .toast, .nav, .mobile-menu { display: none !important; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1023px) {
+      .about__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about__image { max-width: 28rem; margin-inline: auto; }
+      .booking__layout { grid-template-columns: 1fr; }
+      .contact__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-card--featured { grid-column: span 2; }
+    }
+
+    @media (max-width: 767px) {
+      .nav__links { display: none; }
+      .nav__mobile-toggle { display: flex; }
+      .nav__cta { display: none; }
+
+      .hero__stats { gap: 1.5rem; flex-wrap: wrap; }
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { width: 100%; }
+
+      .services__grid { grid-template-columns: repeat(2, 1fr); }
+
+      .gallery__grid { grid-template-columns: 1fr; }
+      .gallery-card--featured { grid-column: span 1; aspect-ratio: 16/9; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .booking__form-card { padding: 1.5rem; }
+
+      .newsletter__inner { flex-direction: column; text-align: center; }
+      .newsletter__form { width: 100%; }
+      .newsletter__input { flex: 1; min-width: 0; }
+
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .services__grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="SageArena Home">
+        <div class="nav__logo-icon">SA</div>
+        <div class="nav__logo-text">Sage<span>Arena</span></div>
+      </a>
+
+      <div class="nav__links">
+        <a href="#services" class="nav__link" data-nav>Services</a>
+        <a href="#booking" class="nav__link" data-nav>Book Pitch</a>
+        <a href="#gallery" class="nav__link" data-nav>Gallery</a>
+        <a href="#about" class="nav__link" data-nav>About</a>
+        <a href="#faq" class="nav__link" data-nav>FAQ</a>
+        <a href="#contact" class="nav__link" data-nav>Contact</a>
+      </div>
+
+      <a href="#booking" class="btn btn--primary btn--sm nav__cta">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+
+      <button class="nav__mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="#services" data-mobile-link>Services</a>
+    <a href="#booking" data-mobile-link>Book Pitch</a>
+    <a href="#gallery" data-mobile-link>Gallery</a>
+    <a href="#about" data-mobile-link>About</a>
+    <a href="#faq" data-mobile-link>FAQ</a>
+    <a href="#contact" data-mobile-link>Contact</a>
+    <a href="#booking" class="btn btn--primary" data-mobile-link style="margin-top:1rem">
+      <i class="fa-solid fa-calendar-check"></i> Book Now
+    </a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="hero" aria-label="Welcome">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__deco hero__deco--1" aria-hidden="true"></div>
+    <div class="hero__deco hero__deco--2" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__badge">
+        <i class="fa-solid fa-circle-play"></i>
+        Now Open — Book Your Slot Today
+      </div>
+
+      <h1 class="hero__title">
+        Where Champions Play &<br><span>Friends Gather</span>
+      </h1>
+
+      <p class="hero__desc">
+        SageArena is your destination for sports, games, and good times. Book a pitch, challenge your friends to pool, or just enjoy great food in great company.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#booking" class="btn btn--primary">
+          <i class="fa-solid fa-calendar-check"></i> Book Your Slot Now
+        </a>
+        <a href="#services" class="btn btn--outline">
+          <i class="fa-solid fa-compass"></i> Explore Services
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div>
+          <span class="hero__stat-num">5,000+</span>
+          <span class="hero__stat-label">Happy Players</span>
+        </div>
+        <div>
+          <span class="hero__stat-num">3,200+</span>
+          <span class="hero__stat-label">Bookings</span>
+        </div>
+        <div>
+          <span class="hero__stat-num">4.9</span>
+          <span class="hero__stat-label">Star Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES
+       ============================================================ -->
+  <section class="services" id="services" aria-label="Our Services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-sparkles"></i> What We Offer</p>
+        <h2 class="section-title">Everything Under <span class="text-gold">One Roof</span></h2>
+        <p class="section-desc">From floodlit pitches to pool tables, from board games to birthday parties — SageArena has something for everyone.</p>
+      </div>
+
+      <div class="services__grid">
+        <!-- Pitch -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--pitch">
+            <i class="fa-solid fa-futbol"></i>
+          </div>
+          <h3 class="service-card__title">5-a-Side Pitch</h3>
+          <p class="service-card__desc">Floodlit artificial turf pitch perfect for casual kickabouts or competitive matches. All skill levels welcome.</p>
+          <button class="btn btn--green btn--sm" onclick="showToast('Pitch info coming soon!')">
+            <i class="fa-solid fa-arrow-right"></i> Learn More
+          </button>
+        </div>
+
+        <!-- Pool -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--pool">
+            <i class="fa-solid fa-circle-dot"></i>
+          </div>
+          <h3 class="service-card__title">8Ball Pool</h3>
+          <p class="service-card__desc">Professional-grade pool tables in a relaxed lounge setting. Rack 'em up and show your skills.</p>
+          <button class="btn btn--outline-gold btn--sm" onclick="showToast('Pool info coming soon!')">
+            <i class="fa-solid fa-arrow-right"></i> Learn More
+          </button>
+        </div>
+
+        <!-- Food -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--food">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="service-card__title">Food & Drinks</h3>
+          <p class="service-card__desc">Hot meals, cold drinks, and snacks to fuel your game. Perfect for post-match hangouts.</p>
+          <span class="service-card__note"><i class="fa-solid fa-info-circle"></i> Comes at additional cost</span>
+          <br>
+          <button class="btn btn--dark btn--sm" onclick="showToast('Menu details coming soon!')">
+            <i class="fa-solid fa-arrow-right"></i> Learn More
+          </button>
+        </div>
+
+        <!-- Card Games -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--cards">
+            <i class="fa-solid fa-diamond"></i>
+          </div>
+          <h3 class="service-card__title">Card Games</h3>
+          <p class="service-card__desc">Poker nights, Uno tournaments, and more. Bring your crew or join a table and make new friends.</p>
+          <button class="btn btn--outline-gold btn--sm" onclick="showToast('Card games info coming soon!')">
+            <i class="fa-solid fa-arrow-right"></i> Learn More
+          </button>
+        </div>
+
+        <!-- Board Games -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--board">
+            <i class="fa-solid fa-chess"></i>
+          </div>
+          <h3 class="service-card__title">Board Games</h3>
+          <p class="service-card__desc">Chess, Monopoly, Scrabble, and a whole shelf of classics. Perfect for rainy days and chill evenings.</p>
+          <button class="btn btn--green btn--sm" onclick="showToast('Board games info coming soon!')">
+            <i class="fa-solid fa-arrow-right"></i> Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOOKING
+       ============================================================ -->
+  <section class="booking" id="booking" aria-label="Book a Pitch">
+    <div class="booking__deco booking__deco--1" aria-hidden="true"></div>
+    <div class="booking__deco booking__deco--2" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-ticket"></i> Pitch Booking</p>
+        <h2 class="section-title">Book Your <span class="text-gold">Slot</span></h2>
+        <p class="section-desc">Pick a date, choose a time, and you're in. It takes less than 30 seconds.</p>
+      </div>
+
+      <div class="booking__layout">
+        <!-- Form -->
+        <div class="booking__form-card">
+          <form class="booking__form" id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="bookDate">
+                  <i class="fa-regular fa-calendar"></i> Date
+                </label>
+                <input type="date" id="bookDate" class="form-input" required aria-required="true" />
+                <span class="form-error" id="dateError"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="bookTime">
+                  <i class="fa-regular fa-clock"></i> Time Slot
+                </label>
+                <select id="bookTime" class="form-select" required aria-required="true">
+                  <option value="">Select a time</option>
+                  <option value="9:00 AM">9:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="7:00 PM">7:00 PM</option>
+                </select>
+                <span class="form-error" id="timeError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="bookName">
+                  <i class="fa-regular fa-user"></i> Full Name
+                </label>
+                <input type="text" id="bookName" class="form-input" placeholder="Your name" required aria-required="true" autocomplete="name" />
+                <span class="form-error" id="nameError"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="bookEmail">
+                  <i class="fa-regular fa-envelope"></i> Email
+                </label>
+                <input type="email" id="bookEmail" class="form-input" placeholder="you@email.com" required aria-required="true" autocomplete="email" />
+                <span class="form-error" id="emailError"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="align-self:flex-start;margin-top:0.5rem">
+              <i class="fa-solid fa-ticket"></i> Book Now
+            </button>
+          </form>
+
+          <!-- Previous bookings -->
+          <div class="bookings-list" id="bookingsList"></div>
+        </div>
+
+        <!-- Ticket result -->
+        <div class="ticket-result" id="ticketResult">
+          <div class="ticket" id="ticketCard">
+            <div class="ticket__header">
+              <h3><i class="fa-solid fa-futbol"></i> SageArena Pitch Ticket</h3>
+              <p>5-a-Side Football</p>
+              <span class="ticket__badge">Confirmed</span>
+            </div>
+            <hr class="ticket__tear">
+            <div class="ticket__body">
+              <div class="ticket__row">
+                <span class="ticket__key">Ticket #</span>
+                <span class="ticket__value ticket__id" id="ticketId">—</span>
+              </div>
+              <div class="ticket__row">
+                <span class="ticket__key">Date</span>
+                <span class="ticket__value" id="ticketDate">—</span>
+              </div>
+              <div class="ticket__row">
+                <span class="ticket__key">Time Slot</span>
+                <span class="ticket__value" id="ticketTime">—</span>
+              </div>
+              <div class="ticket__row">
+                <span class="ticket__key">Name</span>
+                <span class="ticket__value" id="ticketName">—</span>
+              </div>
+              <div class="ticket__row">
+                <span class="ticket__key">Email</span>
+                <span class="ticket__value" id="ticketEmail">—</span>
+              </div>
+            </div>
+            <div class="ticket__actions">
+              <button class="btn btn--green btn--sm" id="printTicket">
+                <i class="fa-solid fa-print"></i> Print Ticket
+              </button>
+              <button class="btn btn--outline-gold btn--sm" onclick="document.getElementById('ticketResult').classList.remove('visible')">
+                <i class="fa-solid fa-xmark"></i> Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+       ============================================================ -->
+  <section class="gallery" id="gallery" aria-label="Gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-images"></i> Tour Our Venue</p>
+        <h2 class="section-title">Pitch <span class="text-gold">Highlights</span></h2>
+        <p class="section-desc">Take a look at what awaits you at SageArena.</p>
+      </div>
+
+      <div class="gallery__grid">
+        <div class="gallery-card gallery-card--featured">
+          <img src="https://picsum.photos/seed/sage-floodlit/900/500.jpg" alt="Floodlit Pitch" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-futbol"></i> Floodlit Pitch</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://picsum.photos/seed/sage-clubhouse/500/375.jpg" alt="Clubhouse" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-house"></i> Clubhouse</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://picsum.photos/seed/sage-pool-lounge/500/375.jpg" alt="Pool Lounge" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-circle-dot"></i> Pool Lounge</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://picsum.photos/seed/sage-gamezone/500/375.jpg" alt="Game Zone" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-gamepad"></i> Game Zone</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://picsum.photos/seed/sage-snackbar/500/375.jpg" alt="Snack Bar" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-mug-hot"></i> Snack Bar</span>
+          </div>
+        </div>
+        <div class="gallery-card gallery-card--featured">
+          <img src="https://picsum.photos/seed/sage-birthday/900/500.jpg" alt="Birthday Parties" loading="lazy" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__label"><i class="fa-solid fa-cake-candles"></i> Birthday Parties</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section class="about" id="about" aria-label="About Us">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__image">
+          <img src="https://picsum.photos/seed/sage-about-team/600/800.jpg" alt="SageArena community" loading="lazy" />
+          <div class="about__image-accent">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <p class="section-tag"><i class="fa-solid fa-heart"></i> Our Story</p>
+          <h2 class="section-title">Built by Players, <br>for <span class="text-gold">Players</span></h2>
+
+          <div class="about__block">
+            <h3><i class="fa-solid fa-book-open"></i> Our Story</h3>
+            <p>SageArena was born from a simple idea: create a space where competition meets community. What started as a small 5-a-side pitch has grown into a vibrant hub for players, families, and friends who share a love for the game — and the joy of playing together.</p>
+          </div>
+
+          <div class="about__block">
+            <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+            <p>To become the heartbeat of local sports and social entertainment — where every visit feels like a celebration.</p>
+          </div>
+
+          <div class="about__block">
+            <h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3>
+            <p>To provide a safe, exciting, and inclusive environment where people of all skill levels can play, compete, and connect through sports and games.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section class="testimonials" id="testimonials" aria-label="Testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-quote-left"></i> Happy Players</p>
+        <h2 class="section-title">What People <span class="text-gold">Say</span></h2>
+        <p class="section-desc">Don't take our word for it — hear from the players who make SageArena what it is.</p>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-card__text">"Best pitch in the area, hands down. The floodlights are incredible for evening matches, and the booking system is so easy. My team plays here every Wednesday."</p>
+          <div class="testimonial-card__author">
+            <img src="https://picsum.photos/seed/player1/100/100.jpg" alt="Marcus" class="testimonial-card__avatar" loading="lazy" />
+            <div>
+              <div class="testimonial-card__name">Marcus Adeyemi</div>
+              <div class="testimonial-card__role">Team Captain, FC Strikers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-card__text">"We hosted our son's birthday party here and the kids absolutely loved it. The game zone kept them entertained for hours. The staff were friendly and helpful."</p>
+          <div class="testimonial-card__author">
+            <img src="https://picsum.photos/seed/player2/100/100.jpg" alt="Sarah" class="testimonial-card__avatar" loading="lazy" />
+            <div>
+              <div class="testimonial-card__name">Sarah Okonkwo</div>
+              <div class="testimonial-card__role">Parent & Regular Visitor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="testimonial-card__text">"Friday night pool and poker at SageArena is now a tradition for our group. Great atmosphere, cold drinks, and good competition. What more could you want?"</p>
+          <div class="testimonial-card__author">
+            <img src="https://picsum.photos/seed/player3/100/100.jpg" alt="James" class="testimonial-card__avatar" loading="lazy" />
+            <div>
+              <div class="testimonial-card__name">James Okafor</div>
+              <div class="testimonial-card__role">Pool Enthusiast</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="faq" id="faq" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-circle-question"></i> FAQ</p>
+        <h2 class="section-title">Got <span class="text-gold">Questions?</span></h2>
+        <p class="section-desc">Here are answers to the things people ask us most.</p>
+      </div>
+
+      <div class="faq__list">
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            How do I book a pitch?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq__answer" role="region">
+            <div class="faq__answer-inner">
+              Simply scroll to the "Book Your Slot" section, pick a date and time slot, enter your name and email, and click "Book Now." You'll receive a ticket number instantly. No payment required for demo bookings — just show up and play!
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            Is food included in the booking?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq__answer" role="region">
+            <div class="faq__answer-inner">
+              Food and drinks come at additional cost. Our snack bar offers a variety of meals, snacks, and beverages at affordable prices. You're welcome to order during your session or hang out at the clubhouse after your game.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            Can I play games without booking the pitch?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq__answer" role="region">
+            <div class="faq__answer-inner">
+              Absolutely! Pool tables, board games, and card games are available on a walk-in basis. Only the 5-a-side pitch requires advance booking to guarantee your time slot.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            What should I bring for a pitch booking?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq__answer" role="region">
+            <div class="faq__answer-inner">
+              Bring comfortable sports clothing and indoor/outdoor football boots (depending on weather). We provide balls, bibs, and goals. Shin pads are recommended but not mandatory for casual games.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            Can I host a private event or birthday party?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq__answer" role="region">
+            <div class="faq__answer-inner">
+              Yes! SageArena is available for private events, birthday parties, corporate outings, and tournaments. Contact us at info@sagearena.com to discuss packages and availability.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <section class="contact" id="contact" aria-label="Contact Us">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fa-solid fa-location-dot"></i> Get In Touch</p>
+        <h2 class="section-title">Visit <span class="text-gold">SageArena</span></h2>
+        <p class="section-desc">We'd love to hear from you. Drop by, call, or send us a message.</p>
+      </div>
+
+      <div class="contact__grid">
+        <div class="contact__info">
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <div class="contact__item-label">Email</div>
+              <div class="contact__item-value">info@sagearena.com</div>
+            </div>
+          </div>
+
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <div class="contact__item-label">Phone</div>
+              <div class="contact__item-value">+123 456 7890</div>
+            </div>
+          </div>
+
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <div class="contact__item-label">Address</div>
+              <div class="contact__item-value">123 Victory Street, Stadium District</div>
+            </div>
+          </div>
+
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <div class="contact__item-label">Hours</div>
+              <div class="contact__item-value">Mon–Sun: 8 AM – 11 PM</div>
+            </div>
+          </div>
+
+          <div class="contact__socials">
+            <a href="#" class="contact__social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="contact__social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="contact__social" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="contact__social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="contact__social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="contact__map">
+          <div class="contact__map-placeholder">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <p><strong>123 Victory Street</strong><br>Stadium District</p>
+            <p style="font-size:0.75rem;margin-top:0.25rem">Map placeholder — integrate Google Maps here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER
+       ============================================================ -->
+  <section class="newsletter" id="newsletter" aria-label="Newsletter">
+    <div class="container newsletter__inner">
+      <div class="newsletter__text">
+        <h3><i class="fa-solid fa-bell"></i> Stay in the Loop</h3>
+        <p>Get updates on events, promotions, and new games at SageArena.</p>
+      </div>
+      <form class="newsletter__form" id="newsletterForm">
+        <input type="email" class="newsletter__input" placeholder="Your email address" required aria-label="Email for newsletter" />
+        <button type="submit" class="btn btn--dark">
+          <i class="fa-solid fa-paper-plane"></i> Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="nav__logo" style="margin-bottom:0.25rem">
+            <div class="nav__logo-icon">SA</div>
+            <div class="nav__logo-text" style="color:var(--white)">Sage<span>Arena</span></div>
+          </div>
+          <p class="footer__brand-desc">Where champions play and friends gather. Your destination for sports, games, and unforgettable moments.</p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <a href="#services" class="footer__link">Services</a>
+          <a href="#booking" class="footer__link">Book Pitch</a>
+          <a href="#gallery" class="footer__link">Gallery</a>
+          <a href="#about" class="footer__link">About Us</a>
+          <a href="#faq" class="footer__link">FAQ</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Services</h4>
+          <a href="#services" class="footer__link">5-a-Side Pitch</a>
+          <a href="#services" class="footer__link">8Ball Pool</a>
+          <a href="#services" class="footer__link">Card Games</a>
+          <a href="#services" class="footer__link">Board Games</a>
+          <a href="#services" class="footer__link">Food & Drinks</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Contact</h4>
+          <a href="mailto:info@sagearena.com" class="footer__link">info@sagearena.com</a>
+          <a href="tel:+1234567890" class="footer__link">+123 456 7890</a>
+          <span class="footer__link">123 Victory Street</span>
+          <span class="footer__link">Stadium District</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2025 SageArena. All rights reserved.</span>
+        <span>Designed with <i class="fa-solid fa-heart" style="color:var(--gold-500)"></i> for the love of the game</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3000);
+    }
+
+    /* ============================================================
+       NAVIGATION — Scroll effects & active link highlighting
+       ============================================================ */
+    const mainNav = document.getElementById("mainNav");
+    const navLinks = document.querySelectorAll("[data-nav]");
+    const sections = document.querySelectorAll("section[id]");
+
+    // Add scrolled class to nav
+    window.addEventListener("scroll", () => {
+      mainNav.classList.toggle("scrolled", window.scrollY > 50);
+    }, { passive: true });
+
+    // Active link highlighting
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-20% 0px -60% 0px" });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    /* ============================================================
+       MOBILE MENU
+       ============================================================ */
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    document.getElementById("mobileMenuOpen").addEventListener("click", () => {
+      mobileMenu.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("mobileMenuClose").addEventListener("click", closeMobileMenu);
+
+    document.querySelectorAll("[data-mobile-link]").forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("open")) closeMobileMenu();
+    });
+
+    /* ============================================================
+       BACK TO TOP
+       ============================================================ */
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ============================================================
+       FAQ ACCORDION
+       ============================================================ */
+    document.querySelectorAll(".faq__question").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains("open");
+
+        // Close all
+        document.querySelectorAll(".faq__item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".faq__question").setAttribute("aria-expanded", "false");
+        });
+
+        // Toggle current
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    /* ============================================================
+       BOOKING SYSTEM
+       Stores bookings in localStorage
+       Generates ticket: SA-YYYYMMDD-XXXX
+       Plays cheer sound on success
+       ============================================================ */
+    const BOOKING_KEY = "sagearena-bookings";
+
+    function getBookings() {
+      try { return JSON.parse(localStorage.getItem(BOOKING_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveBooking(booking) {
+      const bookings = getBookings();
+      bookings.unshift(booking);
+      if (bookings.length > 50) bookings.length = 50;
+      localStorage.setItem(BOOKING_KEY, JSON.stringify(bookings));
+      renderBookingsList();
+    }
+
+    // Generate serial: SA-YYYYMMDD-XXXX
+    function generateTicketId(dateStr) {
+      const datePart = dateStr.replace(/-/g, ""); // YYYYMMDD
+      const serial = String(getBookings().length + 1).padStart(4, "0");
+      return `SA-${datePart}-${serial}`;
+    }
+
+    // Render existing bookings
+    function renderBookingsList() {
+      const list = document.getElementById("bookingsList");
+      const bookings = getBookings();
+
+      if (bookings.length === 0) {
+        list.innerHTML = "";
+        return;
+      }
+
+      list.innerHTML = `
+        <p class="bookings-list__title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Bookings</p>
+        ${bookings.slice(0, 5).map(b => `
+          <div class="bookings-list__item">
+            <span class="bookings-list__id">${b.ticketId}</span>
+            <span>${b.date} · ${b.time}</span>
+            <span>${b.name}</span>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    renderBookingsList();
+
+    // Set min date to today
+    const dateInput = document.getElementById("bookDate");
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.setAttribute("min", today);
+
+    // Form validation & submission
+    const bookingForm = document.getElementById("bookingForm");
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Clear errors
+      document.querySelectorAll(".form-error").forEach(el => el.textContent = "");
+
+      const date  = document.getElementById("bookDate").value;
+      const time  = document.getElementById("bookTime").value;
+      const name  = document.getElementById("bookName").value.trim();
+      const email = document.getElementById("bookEmail").value.trim();
+
+      let valid = true;
+
+      if (!date) {
+        document.getElementById("dateError").textContent = "Please select a date";
+        valid = false;
+      }
+
+      if (!time) {
+        document.getElementById("timeError").textContent = "Please select a time slot";
+        valid = false;
+      }
+
+      if (!name) {
+        document.getElementById("nameError").textContent = "Please enter your name";
+        valid = false;
+      }
+
+      if (!email) {
+        document.getElementById("emailError").textContent = "Please enter your email";
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailError").textContent = "Please enter a valid email";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Generate ticket
+      const ticketId = generateTicketId(date);
+
+      const booking = { ticketId, date, time, name, email };
+      saveBooking(booking);
+
+      // Display ticket
+      document.getElementById("ticketId").textContent = ticketId;
+      document.getElementById("ticketDate").textContent = formatDate(date);
+      document.getElementById("ticketTime").textContent = time;
+      document.getElementById("ticketName").textContent = name;
+      document.getElementById("ticketEmail").textContent = email;
+
+      document.getElementById("ticketResult").classList.add("visible");
+
+      // Play cheer sound!
+      playCheer();
+
+      // Reset form
+      bookingForm.reset();
+
+      showToast("Booking confirmed! 🎉");
+    });
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      return d.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    }
+
+    // Print ticket
+    document.getElementById("printTicket").addEventListener("click", () => {
+      window.print();
+    });
+
+    /* ============================================================
+       CHEER SOUND — Web Audio API
+       Generates a fun ascending "Goooal!" style celebration beep
+       ============================================================ */
+    function playCheer() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // First ascending whistle
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(400, ctx.currentTime);
+        osc1.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.3);
+        gain1.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(ctx.currentTime);
+        osc1.stop(ctx.currentTime + 0.4);
+
+        // Second celebratory tone
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(800, ctx.currentTime + 0.35);
+        osc2.frequency.setValueAtTime(1000, ctx.currentTime + 0.45);
+        osc2.frequency.setValueAtTime(1200, ctx.currentTime + 0.55);
+        gain2.gain.setValueAtTime(0.25, ctx.currentTime + 0.35);
+        gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.75);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(ctx.currentTime + 0.35);
+        osc2.stop(ctx.currentTime + 0.75);
+
+        // Final cheer chord
+        const osc3 = ctx.createOscillator();
+        const gain3 = ctx.createGain();
+        osc3.type = "square";
+        osc3.frequency.setValueAtTime(523, ctx.currentTime + 0.7); // C5
+        gain3.gain.setValueAtTime(0.1, ctx.currentTime + 0.7);
+        gain3.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+        osc3.connect(gain3);
+        gain3.connect(ctx.destination);
+        osc3.start(ctx.currentTime + 0.7);
+        osc3.stop(ctx.currentTime + 1.2);
+
+        const osc4 = ctx.createOscillator();
+        const gain4 = ctx.createGain();
+        osc4.type = "square";
+        osc4.frequency.setValueAtTime(659, ctx.currentTime + 0.7); // E5
+        gain4.gain.setValueAtTime(0.1, ctx.currentTime + 0.7);
+        gain4.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+        osc4.connect(gain4);
+        gain4.connect(ctx.destination);
+        osc4.start(ctx.currentTime + 0.7);
+        osc4.stop(ctx.currentTime + 1.2);
+
+        const osc5 = ctx.createOscillator();
+        const gain5 = ctx.createGain();
+        osc5.type = "square";
+        osc5.frequency.setValueAtTime(784, ctx.currentTime + 0.7); // G5
+        gain5.gain.setValueAtTime(0.08, ctx.currentTime + 0.7);
+        gain5.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.3);
+        osc5.connect(gain5);
+        gain5.connect(ctx.destination);
+        osc5.start(ctx.currentTime + 0.7);
+        osc5.stop(ctx.currentTime + 1.3);
+
+      } catch (e) {
+        // Web Audio not supported — silent fallback
+      }
+    }
+
+    /* ============================================================
+       NEWSLETTER
+       ============================================================ */
+    document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("You're subscribed! Welcome to the team 🎉");
+      e.target.reset();
+    });
+
+    /* ============================================================
+       CLEAR FORM ERRORS ON INPUT
+       ============================================================ */
+    document.querySelectorAll(".form-input, .form-select").forEach(input => {
+      input.addEventListener("input", () => {
+        const error = input.parentElement.querySelector(".form-error");
+        if (error) error.textContent = "";
+      });
+      input.addEventListener("change", () => {
+        const error = input.parentElement.querySelector(".form-error");
+        if (error) error.textContent = "";
+      });
+    });
+
+    /* ============================================================
+       SMOOTH SCROLL FOR NAV LINKS (with offset for fixed nav)
+       ============================================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function(e) {
+        const targetId = this.getAttribute("href");
+        if (targetId === "#") return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const navH = mainNav.offsetHeight;
+          const pos = target.getBoundingClientRect().top + window.scrollY - navH;
+          window.scrollTo({ top: pos, behavior: "smooth" });
+        }
+      });
+    });
+
+    /* ============================================================
+       SCROLL REVEAL (simple IntersectionObserver)
+       ============================================================ */
+    const revealEls = document.querySelectorAll(
+      ".service-card, .gallery-card, .testimonial-card, .faq__item, .about__block, .contact__item"
+    );
+
+    revealEls.forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(20px)";
+      el.style.transition = "opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1)";
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger effect
+          setTimeout(() => {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }, i * 60);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
