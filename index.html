@@ -1167,7 +1167,7 @@
        ============================================================ -->
   <header class="nav" role="banner">
     <div class="container nav__inner">
-      <a href="#hero" class="nav__logo" aria-label="Go to top">Mansour</a>
+      <a href="#hero" class="nav__logo" aria-label="Go to top">MH</a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav__links" role="list">
@@ -1235,14 +1235,15 @@
     <!-- ============================================================
          ABOUT SECTION
          Two-column grid: image + bio/stats
+         Updated with education and experience in sentence form
          ============================================================ -->
     <section id="about" class="about" aria-label="About me">
       <div class="container">
         <div class="about__grid reveal">
           <div class="about__image-wrap">
             <img
-              src="https://picsum.photos/seed/mansour-portrait/600/750.jpg"
-              alt="Mansour Hejazi working at a desk"
+              src="https://i.imgur.com/WsenIuG.jpeg"
+              alt="Mansour Hejazi"
               loading="lazy"
               width="600"
               height="750"
@@ -1253,6 +1254,9 @@
             <h2 class="section-title serif">A bit about <span class="serif-italic">me</span></h2>
             <p class="about__text">
               I'm a software engineer focused on building tools that are practical, fast, and reliable. My work spans web development and LLM evaluation — I build systems that test language model outputs for accuracy and safety, and I create web applications that solve everyday problems.
+            </p>
+            <p class="about__text">
+              I hold a Master of Science in Computer Science and a Bachelor of Science in Information Science from the University of Nevada, Las Vegas. My professional journey includes developing scalable backend services with Python and Go at TechNova Solutions, building full-stack web applications with TypeScript and C# at Vertex Digital Labs, and working on high-performance C++ applications during my time at NextCore Technologies.
             </p>
             <p class="about__text">
               My primary languages are Rust, Go, Python, and TypeScript. I care about clean architecture, honest evaluation of AI capabilities, and shipping software that actually helps people.
@@ -1418,21 +1422,21 @@
         description: "Automated system that tests LLM outputs for factual accuracy and harmful content using custom Rust-based scoring engine",
         tags: ["Rust", "Python", "Go"],
         url: "llm-evaluator-workbench.html",
-        image: "https://picsum.photos/seed/llm-evaluator/800/500.jpg"
+        image: "https://i.imgur.com/bjQZRIx.jpeg"
       },
       {
         title: "Daily Problem Solver Web App",
         description: "Website that helps users solve common everyday problems (password generator, QR maker, unit converter) in one place",
         tags: ["TypeScript", "Go", "HTML/CSS"],
         url: "daily-problem-solver.html",
-        image: "https://picsum.photos/seed/daily-solver/800/500.jpg"
+        image: "https://i.imgur.com/N67EpMP.jpeg"
       },
       {
-        title: "SageArena",
-        description: "A place where Legends meet the Game",
-        tags: ["Python", "Go", "React"],
+        title: "Sage Arena",
+        description: "A place where legends play the games.",
+        tags: ["Python", "React", "Go"],
         url: "sagearena.html",
-        image: "https://picsum.photos/seed/benchmark-dash/800/500.jpg"
+        image: "https://i.imgur.com/vRqWHOM.jpeg"
       }
     ];
 
@@ -1440,6 +1444,7 @@
        RENDER PROJECTS
        Dynamically builds project cards from the array above.
        Each card is an <a> — the entire card is clickable.
+       Now opens in a new tab with target="_blank"
        ============================================================ */
     function renderProjects() {
       const grid = document.getElementById("projectsGrid");
@@ -1453,7 +1458,6 @@
           class="project-card"
           role="listitem"
           aria-label="Project: ${project.title}"
-          ${project.url === "#" ? 'onclick="event.preventDefault()"' : ''}
         >
           <div class="project-card__image">
             <img
